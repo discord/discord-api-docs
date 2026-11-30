@@ -399,7 +399,7 @@ Get a channel by ID. Returns a [channel](/developers/resources/channel#channel-o
 Update a channel's settings. Returns a [channel](/developers/resources/channel#channel-object) on success, and a 400 BAD REQUEST on invalid parameters.
 
 <Note>
-All parameters to this endpoint are optional.
+All parameters to this endpoint are optional. Include only the fields you want to update. For example, omit `rtc_region` when updating other channel settings to leave the region unchanged; setting it to `null` selects the region automatically.
 </Note>
 
 <Info>
@@ -433,7 +433,7 @@ Requires the `MANAGE_CHANNELS` permission for the guild. Fires a [Channel Update
 | user_limit                         | ?integer                                                                              | the user limit of the voice or stage channel, max 99 for voice channels and 10,000 for stage channels (0 refers to no limit)                                                             | Voice, Stage                                   |
 | permission_overwrites\*\*          | ?array of partial [overwrite](/developers/resources/channel#overwrite-object) objects | channel or category-specific permissions                                                                                                                                                 | All                                            |
 | parent_id                          | ?snowflake                                                                            | id of the new parent category for a channel                                                                                                                                              | Text, Voice, Announcement, Stage, Forum, Media |
-| rtc_region                         | ?string                                                                               | channel [voice region](/developers/resources/voice#voice-region-object) id, automatic when set to null                                                                                   | Voice, Stage                                   |
+| rtc_region                         | ?string                                                                               | channel voice region id (see [List Voice Regions](/developers/resources/voice#list-voice-regions)), automatic when set to null                                                           | Voice, Stage                                   |
 | video_quality_mode                 | ?integer                                                                              | the camera [video quality mode](/developers/resources/channel#channel-object-video-quality-modes) of the voice channel                                                                   | Voice, Stage                                   |
 | default_auto_archive_duration      | ?integer                                                                              | the default duration that the clients use (not the API) for newly created threads in the channel, in minutes, to automatically archive the thread after recent activity                  | Text, Announcement, Forum, Media               |
 | flags                              | integer                                                                               | [channel flags](/developers/resources/channel#channel-object-channel-flags) combined as a [bitfield](https://en.wikipedia.org/wiki/Bit_field).                                           | Text, Voice, Announcement, Forum, Media        |
