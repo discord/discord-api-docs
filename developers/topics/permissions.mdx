@@ -99,7 +99,7 @@ Below is a table of all current permissions, their integer values in hexadecimal
 | V                          | Voice       | GUILD_VOICE                                              |
 | S                          | Stage       | GUILD_STAGE_VOICE                                        |
 
-**\* These permissions require the owner account to use [two-factor authentication](/developers/topics/oauth2#twofactor-authentication-requirement) when used on a guild that has server-wide 2FA enabled.**
+**\* These permissions require the owner account to use [two-factor authentication](/developers/topics/oauth2#two-factor-authentication-requirement) when used on a guild that has server-wide 2FA enabled.**
 
 **\*\* See [Permissions for Timed Out Members](/developers/topics/permissions#permissions-for-timed-out-members) to understand how permissions are temporarily modified for timed out users.**
 
@@ -192,7 +192,7 @@ Permissions in Discord are sometimes implicitly denied or allowed based on logic
 
 Denying `SEND_MESSAGES` implicitly denies `MENTION_EVERYONE`, `SEND_TTS_MESSAGES`, `ATTACH_FILES`, and `EMBED_LINKS`. Again, they are not explicitly denied when doing permissions calculations, but they are ignored because the user cannot do the base action of sending messages.
 
-For voice and stage channels, denying the `CONNECT` permission also implicitly denies other permissions such as `MANAGE_CHANNEL`.
+For voice and stage channels, denying the `CONNECT` permission also implicitly denies other permissions such as `MANAGE_CHANNELS`. One exception is `SET_VOICE_CHANNEL_STATUS`: a user who is already connected to a voice channel can still [set its status](/developers/resources/channel#set-voice-channel-status) without the `CONNECT` permission.
 
 There may be other cases in which certain permissions implicitly deny or allow other permissions. In all cases, it is based on logical conclusions about how a user with certain permissions should or should not interact with Discord.
 
@@ -200,9 +200,7 @@ There may be other cases in which certain permissions implicitly deny or allow o
 
 Over the [Gateway](/developers/events/gateway), a client will receive a channel object with obfuscated metadata for guild channels it does not have permission to view. [Get Guild Channels](/developers/resources/guild#get-guild-channels) will also omit those channels from its response entirely. Permission to view a channel is defined by having `VIEW_CHANNEL` permission on a channel or by being connected to a voice channel. Channel categories are viewable if any of their child channels are viewable.
 
-<Warning>
-Starting November 16, 2026, channels will be obfuscated if your bot doesn't have permissions to view them. Currently, channels are only obfuscated if the client has opted into the `CHANNEL_OBFUSCATION` [capability](/developers/events/gateway-events#identify-gateway-capabilities) or through the [**Private Channel Obfuscation** developer portal toggle](https://discord.com/developers/applications/select/bot) for testing. See [Channel Obfuscation for Users and Bots](/developers/change-log#channel-obfuscation-for-users-and-bots) for more information.
-</Warning>
+See [Obfuscated Channels](/developers/resources/channel#channel-object-obfuscated-channels) for more information.
 
 ## Inherited Permissions (Threads)
 

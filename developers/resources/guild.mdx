@@ -886,9 +886,9 @@ Attempting to add or remove the `COMMUNITY` [guild feature](/developers/resource
 
 Returns a list of guild [channel](/developers/resources/channel#channel-object) objects. Does not include threads.
 
-<Warning>
-Starting November 16, 2026, this endpoint will omit any channel your bot doesn't have permissions to view. Permission to view a channel is defined by having `VIEW_CHANNEL` permission on a channel or by being connected to a voice channel. Channel categories are viewable if any of their child channels are viewable. See [Channel Obfuscation for Users and Bots](/developers/change-log#channel-obfuscation-for-users-and-bots) for more information.
-</Warning>
+<Info>
+This endpoint omits any channel your bot doesn't have permission to view. Permission to view a channel is defined by having `VIEW_CHANNEL` permission on a channel or by being connected to a voice channel. Channel categories are viewable if any of their child channels are viewable. See [Obfuscated Channels](/developers/resources/channel#channel-object-obfuscated-channels) for more information.
+</Info>
 
 ## Create Guild Channel
 <Route method="POST">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/channels</Route>
@@ -941,18 +941,21 @@ Modify the positions of a set of [channel](/developers/resources/channel#channel
 Only channels to be modified are required.
 </Info>
 
+<Info>
+This endpoint supports the `X-Audit-Log-Reason` header.
+</Info>
+
 This endpoint takes a JSON array of parameters in the following format:
 
 <ManualAnchor id="modify-guild-channel-positions-json-params" />
 ###### JSON Params
 
-| Field             | Type       | Description                                                                                                                                    |
-|-------------------|------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| id                | snowflake  | channel id                                                                                                                                     |
-| position?         | ?integer   | sorting position of the channel (channels with the same position are sorted by id)                                                             |
-| lock_permissions? | ?boolean   | syncs the permission overwrites with the new parent, if moving to a new category                                                               |
-| parent_id?        | ?snowflake | the new parent ID for the channel that is moved                                                                                                |
-| flags?            | ?integer   | [channel flags](/developers/resources/channel#channel-object-channel-flags) combined as a [bitfield](https://en.wikipedia.org/wiki/Bit_field). |
+| Field             | Type       | Description                                                                        |
+|-------------------|------------|------------------------------------------------------------------------------------|
+| id                | snowflake  | channel id                                                                         |
+| position?         | ?integer   | sorting position of the channel (channels with the same position are sorted by id) |
+| lock_permissions? | ?boolean   | syncs the permission overwrites with the new parent, if moving to a new category   |
+| parent_id?        | ?snowflake | the new parent ID for the channel that is moved                                    |
 
 <Info>
 At most one entry per request may change `parent_id`. A request that changes `parent_id` for more than one channel fails with a `400` response and error code `40009` (`Only one channel can have a parent_id modified at a time`).
@@ -962,6 +965,10 @@ At most one entry per request may change `parent_id`. A request that changes `pa
 Permissions are checked per entry, based on what the entry changes:
 - An entry that only changes `position` requires the `MANAGE_CHANNELS` permission at the guild level (or on the channel's current parent category). It does **not** require access to the individual channel, so a full reordering may include channels the current user cannot view.
 - An entry that changes `parent_id` requires the `MANAGE_CHANNELS` permission on that channel and on the destination (the new parent category, or the guild when moving the channel out of a category), and the current user must be able to view the channel. Otherwise the request fails with a `403` response and error code `50001` (`Missing Access`). Setting `lock_permissions` additionally requires `MANAGE_ROLES`.
+</Info>
+
+<Info>
+An entry that changes `parent_id` is recorded in the audit log as a [`CHANNEL_UPDATE`](/developers/resources/audit-log#audit-log-entry-object-audit-log-events) for that channel. A `CHANNEL_POSITION_UPDATE` is only recorded when the request also changes a `position`.
 </Info>
 
 ## List Active Guild Threads
@@ -1019,6 +1026,21 @@ All parameters to this endpoint except for `query` are optional
 |-------|---------|------------------------------------------------------------|---------|
 | query | string  | Query string to match username(s) and nickname(s) against. |         |
 | limit | integer | max number of members to return (1-1000)                   | 1       |
+
+## Get Guild Member Permissions
+
+<Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/permissions/member/[\{user.id\}](/developers/resources/user#user-object)</Route>
+
+Returns the member's computed guild permissions, combining their roles with `@everyone`.
+
+<ManualAnchor id="get-guild-member-permissions-permissions-response" />
+###### Permissions Response
+
+On success, returns a 200 OK response with the following body:
+
+| Field       | Type   | Description                                                                                                               |
+|-------------|--------|---------------------------------------------------------------------------------------------------------------------------|
+| permissions | string | the computed [permissions](/developers/topics/permissions#permissions-bitwise-permission-flags) as a stringified bitfield |
 
 ## Add Guild Member
 <Route method="PUT">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/members/[\{user.id\}](/developers/resources/user#user-object)</Route>
@@ -1226,6 +1248,21 @@ Returns a list of [role](/developers/topics/permissions#role-object) objects for
 <Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/roles/[\{role.id\}](/developers/topics/permissions#role-object)</Route>
 
 Returns a [role](/developers/topics/permissions#role-object) object for the specified role.
+
+## Get Guild Role Permissions
+
+<Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/permissions/role/[\{role.id\}](/developers/topics/permissions#role-object)</Route>
+
+Returns the combined guild permissions of the specified role and `@everyone`. This calculation does not include other roles or member-specific restrictions.
+
+<ManualAnchor id="get-guild-role-permissions-permissions-response" />
+###### Permissions Response
+
+On success, returns a 200 OK response with the following body:
+
+| Field       | Type   | Description                                                                                                               |
+|-------------|--------|---------------------------------------------------------------------------------------------------------------------------|
+| permissions | string | the computed [permissions](/developers/topics/permissions#permissions-bitwise-permission-flags) as a stringified bitfield |
 
 ## Get Guild Role Member Counts
 <Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/roles/member-counts</Route>

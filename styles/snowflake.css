@@ -1,119 +1,66 @@
-/* Light mode styles */
-html[style*="color-scheme: light"] .MDXSnowflake {
-  text {
-    fill: black;
-  }
-
-  .arrow {
-    fill: oklab(0.251834 0.00131807 -0.008479);
-  }
-}
-
-html[style*="color-scheme: dark"] .MDXSnowflake {
-  text {
-    fill: white;
-  }
-
-  .arrow {
-    fill: oklab(0.751834 0.00131807 -0.008479);
-  }
-
-  /* brighter accent variants for dark backgrounds */
-  .header.group1,
-  .group1 {
-    fill: oklab(0.72 0.09 -0.14);
-  }
-
-  .header.group2,
-  .group2 {
-    fill: oklab(0.7 0.16 0.12);
-  }
-
-  .header.group3,
-  .group3 {
-    fill: oklab(0.72 0.13 0.05);
-  }
-
-  .header.group4,
-  .group4 {
-    fill: oklab(0.7 0.09 -0.16);
-  }
-}
+/* Keep flat: Mintlify's production build strips nested CSS rules.
+   Theme must key off the `.dark` class on <html>: production never sets
+   `style="color-scheme: ..."` on <html> (only `mintlify dev` does), so
+   `html[style*="color-scheme"]` selectors silently never match on the live site. */
 
 .MDXSnowflake {
   display: flex;
   justify-content: center;
   margin-top: 40px;
   margin-bottom: 40px;
-
-  .arrow {
-    fill: oklab(0.751834 0.00131807 -0.008479);
-  }
-
-  /* theme-aware "ink" color used by all neutral text; the old
-     hardcoded #252525 fill was unreadable in dark mode */
-  .ink,
-  .ink text {
-    fill: #252525;
-  }
-
-  .header {
-    font-weight: bold;
-    font-size: 16px;
-
-    &.group1 {
-      fill: oklab(0.747617 0.00671133 -0.126112);
-    }
-
-    &.group2 {
-      fill: oklab(0.773758 0.0289854 0.0857202);
-    }
-
-    &.group3 {
-      fill: oklab(0.723746 0.150768 0.055049);
-    }
-
-    &.group4 {
-      fill: oklab(0.700146 -0.0932133 -0.0629166);
-    }
-  }
 }
 
-/* respect the OS-level preference when the site does not set an
-   explicit color-scheme attribute (e.g. system theme, no toggle) */
-@media (prefers-color-scheme: dark) {
-  html:not([style*="color-scheme"]) .MDXSnowflake {
-    text {
-      fill: white;
-    }
+.MDXSnowflake .ink {
+  fill: #252525;
+}
 
-    .arrow {
-      fill: oklab(0.751834 0.00131807 -0.008479);
-    }
+.MDXSnowflake .ink:is(.dark *) {
+  fill: white;
+}
 
-    .ink,
-    .ink text {
-      fill: white;
-    }
+.MDXSnowflake .arrow {
+  fill: oklab(0.251834 0.00131807 -0.008479);
+}
 
-    .header.group1,
-    .group1 {
-      fill: oklab(0.72 0.09 -0.14);
-    }
+.MDXSnowflake .arrow:is(.dark *) {
+  fill: oklab(0.751834 0.00131807 -0.008479);
+}
 
-    .header.group2,
-    .group2 {
-      fill: oklab(0.7 0.16 0.12);
-    }
+.MDXSnowflake .header {
+  font-weight: bold;
+  font-size: 16px;
+}
 
-    .header.group3,
-    .group3 {
-      fill: oklab(0.72 0.13 0.05);
-    }
+/* accent groups, light mode */
+.MDXSnowflake .group1 {
+  fill: oklab(0.747617 0.00671133 -0.126112);
+}
 
-    .header.group4,
-    .group4 {
-      fill: oklab(0.7 0.09 -0.16);
-    }
-  }
+.MDXSnowflake .group2 {
+  fill: oklab(0.773758 0.0289854 0.0857202);
+}
+
+.MDXSnowflake .group3 {
+  fill: oklab(0.723746 0.150768 0.055049);
+}
+
+.MDXSnowflake .group4 {
+  fill: oklab(0.700146 -0.0932133 -0.0629166);
+}
+
+/* brighter accent variants for dark backgrounds */
+.MDXSnowflake .group1:is(.dark *) {
+  fill: oklab(0.72 0.09 -0.14);
+}
+
+.MDXSnowflake .group2:is(.dark *) {
+  fill: oklab(0.7 0.16 0.12);
+}
+
+.MDXSnowflake .group3:is(.dark *) {
+  fill: oklab(0.72 0.13 0.05);
+}
+
+.MDXSnowflake .group4:is(.dark *) {
+  fill: oklab(0.7 0.09 -0.16);
 }

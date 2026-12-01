@@ -6,6 +6,171 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="November 23, 2026" tags={["HTTP API"]} rss={{
+    title: "Audio Link Previews",
+    description: "Direct links to audio files now display an inline audio player on web, desktop, and mobile."
+}}>
+
+    ## Audio Link Previews
+
+    Direct links to audio files now generate embeds with an inline audio player on web, desktop, and mobile.
+
+    #### Developer Resources
+    - [Audio Link Previews](/developers/link-previews/overview#audio)
+    - [Embed Types](/developers/resources/message#embed-object-embed-types)
+    - [Embed Audio Structure](/developers/resources/message#embed-object-embed-audio-structure)
+</Update>
+
+<Update label="November 19, 2026" tags={["Breaking Change", "Discord Social SDK"]} rss={{
+    title: "Game Deauthorization Removes Game Relationships",
+    description: "Permanently revoking a Social SDK game's authorization now removes all of its game relationships from the player's Discord account."
+}}>
+
+    ## Game Deauthorization Removes Game Relationships
+
+    Permanently revoking a Social SDK game's authorization now removes all of its game relationships from the player's Discord account. Previously, relationships that could not transfer to a provisional account could remain on the original account.
+
+    Game friends and incoming or outgoing game friend requests move to the new provisional account only if the friend's Discord account is still authorized for your game with the `sdk.social_layer` or `sdk.social_layer_presence` scope. Transfers can also fail because of blocks or game relationship limits. Relationships that do not transfer are deleted. Ordinary Discord friendships are not affected.
+
+    Temporary bans are unchanged: relationships that can't transfer stay on the original account.
+
+    ### What Do You Need to Do?
+
+    - Update any unlinking or relinking flows that assume game friendships or friend requests remain on the original Discord account after authorization is revoked.
+
+    #### Developer Resources
+    - [Unlinking Accounts](/developers/discord-social-sdk/development-guides/unlinking-accounts#always-revoke-tokens-when-unlinking)
+    - [Data Migration During Unmerging](/developers/discord-social-sdk/development-guides/provisional-accounts/unmerging-accounts#data-migration-during-unmerging)
+</Update>
+
+<Update label="November 17, 2026" tags={["Discord Social SDK"]} rss={{
+    title: "Discord Social SDK Release 1.11.24259",
+    description: "Xbox GDK 261000 and PS5 SDK 14.000 support with new console minimums, Krisp noise cancellation on Xbox Series X|S, a macOS 12.0 minimum, and Rich Presence and noise suppression fixes."
+  }}>
+
+    ## Discord Social SDK Release 1.11.24259
+
+    A new release of the Discord Social SDK is now available, with the following updates:
+
+    ### Rich Presence
+    - Fixed presence updates being ignored when only [`Activity::SetSupportedPlatforms`] changed
+    - [`Client::SetApplicationId`] now immediately updates presence sent to the Discord desktop client, helping it identify the running game
+
+    ### Noise Suppression
+    - Fixed the previous noise suppression setting not being restored when Krisp fails to initialize
+    - Fixed a race condition during voice initialization that could apply outdated noise suppression or noise cancellation settings
+
+    ### iOS
+    - Fixed the Krisp xcframework shipping an empty binary with an incorrect framework name, and ensured Unreal applications embed the framework
+
+    ### Xbox
+    - Added Xbox GDK 261000 support and dropped support for GDK 241000; the new minimum supported GDK version is 250400
+    - Added Krisp noise cancellation on Xbox Series X|S, with runtime libraries and models included in standalone, Unity, and Unreal packages
+
+    ### PlayStation 5
+    - Added PS5 SDK 14.000 support and dropped support for SDK versions 10.000 and 11.000; the new minimum supported version is 12.000
+
+    ### macOS
+    - Raised the minimum supported macOS version from 10.15 to 12.0
+
+    ### Unreal Engine
+    - Fixed monolithic-header warnings when integrating the Unreal plugin
+
+    ### Upcoming Deprecations
+    - Xbox GDK 250400 support is planned to be removed in April 2027
+    - PS5 SDK 12.000 support is planned to be removed in April 2027
+
+    ### Supported Versions
+    The five most recent minor versions of the Social SDK, including the latest release, receive hotfix patches (bug fixes and security fixes). With this release, the [supported version window](/developers/discord-social-sdk/core-concepts/release-cadence-and-support#supported-versions) covers versions **1.7 through 1.11**. Version **1.6** is now end-of-life and no longer eligible for patch updates.
+
+    See [Platform Compatibility](/developers/discord-social-sdk/core-concepts/platform-compatibility) for the full list of supported platform versions.
+</Update>
+
+<Update label="November 16, 2026" tags={["Breaking Change", "Gateway", "HTTP API"]} rss={{
+    title: "Channel Obfuscation is Now Live for All Bots",
+    description: "Bots no longer receive full metadata for channels they can't view."
+}}>
+
+    ## Channel Obfuscation is Now Live for All Bots
+
+    As [announced in August](/developers/change-log#channel-obfuscation-for-users-and-bots), channel obfuscation is now rolling out to all bots. Bots no longer receive full metadata for channels they lack `VIEW_CHANNEL` on, matching what users can see. If your bot only acts in channels it has permission to view, this change does not affect you.
+
+    - **Over the Gateway**, channels your bot can't view are still dispatched, but with sensitive fields obfuscated. The channel's `name` is `"___hidden___"`, the [`CHANNEL_OBFUSCATED` flag](/developers/resources/channel#channel-object-channel-flags) (`1 << 17`) is set on its `flags`, and `permission_overwrites` contains a single overwrite denying `VIEW_CHANNEL` for `@everyone`.
+    - **Over HTTP**, [`GET /guilds/{guild.id}/channels`](/developers/resources/guild#get-guild-channels) omits those channels from the response entirely.
+
+    When your bot gains access to an obfuscated channel, the Gateway dispatches a [Channel Update](/developers/events/gateway-events#channel-update) event with the full channel data. [Interaction](/developers/interactions/receiving-and-responding) payloads are not obfuscated.
+
+    ### What Do You Need to Do?
+
+    - Use the `CHANNEL_OBFUSCATED` flag to detect obfuscated channels. Don't rely on `name` or other obfuscated fields.
+
+    #### Developer Resources
+    - [Obfuscated Channels](/developers/resources/channel#channel-object-obfuscated-channels)
+    - [Channel Flags](/developers/resources/channel#channel-object-channel-flags)
+    - [Get Guild Channels](/developers/resources/guild#get-guild-channels)
+    - [Channel Visibility](/developers/topics/permissions#channel-visibility)
+</Update>
+
+<Update label="October 30, 2026" tags={["HTTP API"]} rss={{
+    title: "New Endpoints for getting member and role permissions for guilds and channels",
+    description: "You can now get a member or role's permissions for a guild or channel without calculating them yourself, using the new Get Guild Member Permissions, Get Guild Role Permissions, Get Channel Member Permissions, and Get Channel Role Permissions endpoints."
+}}>
+
+    ## New Endpoints for getting member and role permissions for guilds and channels
+
+    We've added four new endpoints to get a member or role's permissions for a guild or channel.
+
+    The channel endpoints apply [implicit permission masking](/developers/topics/permissions#implicit-permissions) by default. Set `implicit=false` to skip this masking.
+
+    #### Developer Resources
+    - [Get Guild Member Permissions](/developers/resources/guild#get-guild-member-permissions)
+    - [Get Guild Role Permissions](/developers/resources/guild#get-guild-role-permissions)
+    - [Get Channel Member Permissions](/developers/resources/channel#get-channel-member-permissions)
+    - [Get Channel Role Permissions](/developers/resources/channel#get-channel-role-permissions)
+</Update>
+
+<Update label="October 29, 2026" tags={["HTTP API", "Documentation"]} rss={{
+    title: "Voice Channel Status Permission Clarification",
+    description: "Users connected to a voice channel can set its status with SET_VOICE_CHANNEL_STATUS even without CONNECT."
+}}>
+
+    ## Voice Channel Status Permission Clarification
+
+    Users already connected to a voice channel can now set the channel's status with the `SET_VOICE_CHANNEL_STATUS` permission even if they do not have `CONNECT`. Previously, a denied `CONNECT` implicitly removed `SET_VOICE_CHANNEL_STATUS`. Users not connected to the channel still need `MANAGE_CHANNELS` as well.
+
+    #### Developer Resources
+    - [Set Voice Channel Status](/developers/resources/channel#set-voice-channel-status)
+    - [Implicit Permissions](/developers/topics/permissions#implicit-permissions)
+</Update>
+
+<Update label="October 29, 2026" tags={["HTTP API", "Gateway"]} rss={{
+    title: "Channel and Role Position Update Audit Logs",
+    description: "New audit log events for reordering channels and roles"
+}}>
+
+    ## Channel and Role Position Update Audit Logs
+
+    We've added two new [audit log events](/developers/resources/audit-log#audit-log-entry-object-audit-log-events):
+    - `CHANNEL_POSITION_UPDATE` (16), for [reordering channels](/developers/resources/guild#modify-guild-channel-positions).
+    - `ROLE_POSITION_UPDATE` (33), for [reordering roles](/developers/resources/guild#modify-guild-role-positions).
+
+    We've also documented [audit log entry merging](/developers/resources/audit-log#audit-log-entry-object-audit-log-entry-merging), which impacts audit log behavior for some existing events as well as these new ones.
+</Update>
+
+<Update label="October 28, 2026" tags={["HTTP API", "Components"]} rss={{
+    title: "Content Scanning Flags for Attachments, Embeds, and Media",
+    description: "Attachments, embeds, and unfurled media items now document the flags Discord sets when its content scanning flags media as explicit, gore, or self-harm."
+}}>
+
+    ## Content Scanning Flags for Attachments, Embeds, and Media
+
+    We've documented the flags Discord sets when its content scanning flags media as explicit, gore, or self-harm, so your app can check media before acting on it, like reposting an uploaded image to another channel.
+
+    #### Developer Resources
+    - [Attachments](/developers/resources/message#attachment-object-attachment-flags) and [embeds](/developers/resources/message#embed-object-embed-flags) use the `CONTAINS_EXPLICIT_CONTENT`, `CONTAINS_GORE_CONTENT`, and `CONTAINS_SELF_HARM_CONTENT` flags.
+    - [Unfurled media items](/developers/components/reference#unfurled-media-item) in components include a `content_scan_metadata` object with its own [flags](/developers/components/reference#unfurled-media-item-content-scan-metadata-flags).
+</Update>
+
 <Update label="October 14, 2026" tags={["HTTP API"]} rss={{
     title: "OAuth2 Authorization Responses Now Include iss",
     description: "OAuth2 redirects to your app now include an iss parameter identifying Discord as the authorization server."
@@ -1322,7 +1487,7 @@ However, the breaking changes described below - where the old permissions will n
 **2. Bypass Slowmode Permission**
 
 - The `BYPASS_SLOWMODE` permission (`1 << 52`) is being split from `MANAGE_MESSAGES`, `MANAGE_CHANNEL`, and `MANAGE_THREADS`.
-- [Read the change log](/developers/change-log#new-bypassslowmode-permission-permission-split).
+- [Read the change log](/developers/change-log#new-bypass_slowmode-permission-&-permission-split).
 - Note: This primarily affects users, as bots are not affected by slowmode restrictions.
 - Starting on February 23, 2026, users will need the `BYPASS_SLOWMODE` permission to not be affected by slowmode restrictions.
 
@@ -2870,7 +3035,7 @@ A new release of the Discord Social SDK is now available, with the following upd
   }}>
   ## User-Installed Apps General Availability
 
-  Back in March, we announced [the beta for user-installed apps](/developers/change-log#userinstallable-apps-preview). After listening and making updates based on feedback from developers and modmins, we're excited to announce that user-installed apps are now considered generally available and can be used in all servers (regardless of size).
+  Back in March, we announced [the beta for user-installed apps](/developers/change-log#user-installable-apps-preview). After listening and making updates based on feedback from developers and modmins, we're excited to announce that user-installed apps are now considered generally available and can be used in all servers (regardless of size).
 
   With this update, there are a few API and behavioral updates for user-installed apps.
 
@@ -4556,43 +4721,45 @@ A new release of the Discord Social SDK is now available, with the following upd
 
 {/* Autogenerated Reference Links */}
 [`Activity::AddButton`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Activity.html#aab07650fcff18565eb78a1e2df46627e
+[`Activity::SetSupportedPlatforms`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Activity.html#abe00e28f4705ec904b635655c336a487
 [`ActivityInvite`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1ActivityInvite.html#af980f140c1459e1cd8f6ef3f3c07547c
 [`Call::GetPTTReleaseDelay`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Call.html#ab8dc6b1527728fecb17f266d5b3e9e6e
 [`Call::SetPTTActive`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Call.html#ac442b1d69b9256abbb188583c0c81c41
 [`Client`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a91716140c699d8ef0bdf6bfd7ee0ae13
 [`Client::AddLogCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#af78996cff24a40f5dc7066beed16692c
-[`Client::CreateOrJoinLobbyWithMetadata`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a5c84fa76c73cf3c0bfd68794ca5595c1
-[`Client::ExchangeChildToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a59f5d9d14f79eb318bf4d57f4e87a5c1
+[`Client::CreateOrJoinLobbyWithMetadata`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a06dd3809b9a4859e8a3796c83e343be2
+[`Client::ExchangeChildToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a495a566355061ae82a649ccf688b1308
 [`Client::GetCurrentUser`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a7edea2a3dfe9ae560d5fa5ba8663b5cc
 [`Client::GetCurrentUserV2`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ae52259570ba657252d91f5580636fe5d
 [`Client::GetGuildChannels`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#adba1e5a83c219a9c4f6dab1657778017
 [`Client::GetLobbyMessagesWithLimit`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a0586192e85caf548b8b321f1cb21301f
-[`Client::GetRelationships`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ad481849835cd570f0e03adafcf90125d
-[`Client::GetRelationshipsByGroup`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a9f7898d3f3d1ec92b06c662df70746d5
+[`Client::GetRelationships`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a71f4016a069c4394732c9526404d52c5
+[`Client::GetRelationshipsByGroup`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a87cdbfc9947a9ab336fbe09ce4e938a8
 [`Client::GetUserGuilds`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#aac1ec02df6074ed9213ce230e6a42fe1
 [`Client::GetUserMessageSummaries`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a32dafc20ff1f99b019e40bdc81f46dde
 [`Client::GetUserMessagesWithLimit`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a054a758a76c5873b38a4d79651a5f26c
 [`Client::JoinLinkedLobbyGuild`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a54ec764e72e168de419ac14e24e8fc60
 [`Client::OpenConnectedGamesSettingsInDiscord`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a24f268f5eebe9919a3f774354eb577e0
 [`Client::RegisterAuthorizeRequestCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a5f34b873e127a446c9ab549e4588ccd7
-[`Client::RegisterLaunchCommand`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a024d7222931fdcb7d09c2b107642ecab
+[`Client::RegisterLaunchCommand`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ab9c86e52f15246f53fda62abfaad7d73
 [`Client::RegisterLaunchSteamApplication`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a45b2c791c5b06f77d457dacb53dfba40
 [`Client::RemoveAuthorizeRequestCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ab7e48864b0cedf3e8572a228ca401f2a
 [`Client::RemoveDiscordAndGameFriend`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#aa6d393a3d98ec5d06faef49a57d1a89b
-[`Client::RevokeToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a30ccea6366efaf0b884efcdcc28a6f2d
+[`Client::RevokeToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a4290901926829defb284f4ae6ef88f55
 [`Client::SetActivityInviteCreatedCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a3b4e37a222a8662506d763514774bedc
 [`Client::SetAecDump`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a3a05b2cafaa546d915a5249c63f4059f
+[`Client::SetApplicationId`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ad452335c06b28be0406dab824acccc49
 [`Client::SetEngineManagedAudioSession`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ade08897214152b9acfa79c263e77e366
 [`Client::SetHttpRequestTimeout`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ae5fe2518b0b1b05ee1745ab0a79096b9
 [`Client::SetRelationshipGroupsUpdatedCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#af12441ef091298f968075b7190851098
 [`Client::SetSpeakerMode`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ac269ab57407e3b83e2bb2d30895e666d
-[`Client::SetVoiceLogDir`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a48c6b7e8bbc2b632a935acafc6a5f7a7
+[`Client::SetVoiceLogDir`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a092ab4222bd3504e3c1e915901d0d458
 [`Client::StartCallWithAudioCallbacks`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#abcaa891769f9e912bfa0e06ff7221b05
-[`Client::UnmergeIntoProvisionalAccount`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a2da21ae8a3015e0e5e42c1a7226b256f
+[`Client::UnmergeIntoProvisionalAccount`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a253a4fa2cbf2ed580b5e95ce43552d36
 [`Client::UpdateRichPresence`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#af0a85e30f2b3d8a0b502fd23744ee58e
-[`Client::UpdateToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a606b32cef7796f7fb91c2497bc31afc4
+[`Client::UpdateToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a62dc395ec57a0a1c02abe405388c1f51
 [`ClientCreateOptions`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1ClientCreateOptions.html#ae655ad66ba64f443496c158307cc77b4
 [`GuildChannel`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1GuildChannel.html#ac83eedfa1d9434dfa245ae39bb3a0915
 [`MessageHandle`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1MessageHandle.html#ae25595b43bc74b0c4c92c5165d16382f
-[`MessageHandle::ModerationMetadata`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1MessageHandle.html#afb9ae126f6b1f0de006f2be8e3688205
+[`MessageHandle::ModerationMetadata`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1MessageHandle.html#a18217c826b0f3fbb9d30fe2c888b76a5
 [`RelationshipHandle`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1RelationshipHandle.html#a7da36b15ad0b7d38ba658a622e9ded77

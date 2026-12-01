@@ -91,15 +91,7 @@ Details about identifying is in the [Gateway documentation](/developers/events/g
 <ManualAnchor id="identify-gateway-capabilities" />
 ###### Gateway Capabilities
 
-`capabilities` is a bitfield you can use to opt a bot client into gateway behaviors. It's a separate Identify bitfield from [`intents`](/developers/events/gateway#gateway-intents): `intents` control which events your bot client receives, while `capabilities` affects gateway behaviors.
-
-| Flag                | Value     | Description                                                                                                                                                                |
-|---------------------|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| CHANNEL_OBFUSCATION | `1 << 15` | Opts the client into receiving [obfuscated channel metadata](/developers/resources/channel#channel-object-obfuscated-channels) over the Gateway for channels it can't view |
-
-<Warning>
-`CHANNEL_OBFUSCATION` is a temporary, testing-only opt-in for channel obfuscation. This opt-in mechanism will change before the feature reaches general availability. Obfuscation is then planned to apply to all bots automatically, even when they don't provide this capability.
-</Warning>
+`capabilities` is a bitfield you can use to opt a bot client into gateway behaviors. It's a separate Identify bitfield from [`intents`](/developers/events/gateway#gateway-intents): `intents` control which events your bot client receives, while `capabilities` affects gateway behaviors. There are currently no capabilities available to modify gateway behavior.
 
 <ManualAnchor id="identify-identify-connection-properties" />
 ###### Identify Connection Properties
@@ -785,7 +777,9 @@ Sent when a guild is updated. The inner payload is a [guild](/developers/resourc
 
 #### Guild Delete
 
-Sent when a guild becomes or was already unavailable due to an outage, or when the user leaves or is removed from a guild. The inner payload is an [unavailable guild](/developers/resources/guild#unavailable-guild-object) object. If the `unavailable` field is not set, the user was removed from the guild.
+Sent when a guild becomes or was already unavailable due to an outage, or when the user leaves or is removed from a guild. The inner payload is an [unavailable guild](/developers/resources/guild#unavailable-guild-object) object. 
+
+If `unavailable` is `true`, the guild is currently unavailable. If it becomes available to the session again, a [Guild Create](/developers/events/gateway-events#guild-create) event is sent.
 
 #### Guild Audit Log Entry Create
 
@@ -1686,12 +1680,14 @@ See changelog for [Introducing Rate Limit When Requesting All Guild Members](/de
 | retry_after | float                                                                                                                     | The number of seconds to wait before submitting another request                                                          |
 | meta        | [Rate Limit Metadata for Opcode](/developers/events/gateway-events#rate-limited-rate-limit-metadata-for-opcode-structure) | Metadata for the event that was rate limited                                                                             |
 
+<ManualAnchor id="rate-limited-rate-limit-metadata-for-opcode-structure" />
 ###### Rate Limit Metadata for Opcode Structure
 
 | Opcode | Type                                                                                                                                          |
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------|
 | 8      | [Request Guild Member Rate Limit Metadata](/developers/events/gateway-events#rate-limited-request-guild-member-rate-limit-metadata-structure) |
 
+<ManualAnchor id="rate-limited-request-guild-member-rate-limit-metadata-structure" />
 ###### Request Guild Member Rate Limit Metadata Structure
 
 | Field    | Type      | Description                                                                                                 |

@@ -68,7 +68,7 @@ An app will receive empty values in the `content`, `embeds`, `attachments`, and 
 
 \[3\] Not all channel mentions in a message will appear in `mention_channels`. Only textual channels that are visible to everyone in a public guild will ever be included. Only crossposted messages (via Channel Following) currently include `mention_channels` at all. If no mentions in the message meet these requirements, this field will not be sent.
 
-\[4\] This field is only returned for messages with a `type` of `19` (REPLY), `21` (THREAD_STARTER_MESSAGE), or `23` (CONTEXT_MENU_COMMAND). If the message is one of these but the `referenced_message` field is not present, the backend did not attempt to fetch the message that was being replied to, so its state is unknown. If the field exists but is null, the referenced message was deleted.
+\[4\] This field is only returned for messages with a `type` of `19` (REPLY), `21` (THREAD_STARTER_MESSAGE), or `23` (CONTEXT_MENU_COMMAND). If the message is one of these but the `referenced_message` field is not present, the backend did not attempt to fetch the message that was being replied to, so its state is unknown. If the field exists but is null, the referenced message was deleted or, for a `THREAD_STARTER_MESSAGE`, is unavailable to the requester.
 
 \[5\] See [message reference types](/developers/resources/message#message-reference-types)
 
@@ -486,6 +486,8 @@ The reaction count details object contains a breakdown of normal and super react
 
 ### Embed Object
 
+Discord automatically generates embeds for direct links to image, video, and audio files. Audio embeds include an inline audio player on web, desktop, and mobile.
+
 <ManualAnchor id="embed-object-embed-structure" />
 ###### Embed Structure
 
@@ -501,6 +503,7 @@ The reaction count details object contains a breakdown of normal and super react
 | image?       | [embed image](/developers/resources/message#embed-object-embed-image-structure) object           | image information                                                                                                                               |
 | thumbnail?   | [embed image](/developers/resources/message#embed-object-embed-image-structure) object           | thumbnail information                                                                                                                           |
 | video?       | [embed video](/developers/resources/message#embed-object-embed-video-structure) object           | video information                                                                                                                               |
+| audio?       | [embed audio](/developers/resources/message#embed-object-embed-audio-structure) object           | audio information                                                                                                                               |
 | provider?    | [embed provider](/developers/resources/message#embed-object-embed-provider-structure) object     | provider information                                                                                                                            |
 | author?      | [embed author](/developers/resources/message#embed-object-embed-author-structure) object         | author information                                                                                                                              |
 | fields?      | array of [embed field](/developers/resources/message#embed-object-embed-field-structure) objects | fields information, max of 25                                                                                                                   |
@@ -515,6 +518,7 @@ The reaction count details object contains a breakdown of normal and super react
 | rich        | generic embed rendered from embed attributes                                                                   |
 | image       | image embed                                                                                                    |
 | video       | video embed                                                                                                    |
+| audio       | audio embed rendered with an inline audio player                                                               |
 | gifv        | animated gif image embed rendered as a video embed                                                             |
 | article     | article embed                                                                                                  |
 | link        | link embed                                                                                                     |
@@ -524,9 +528,18 @@ The reaction count details object contains a breakdown of normal and super react
 <ManualAnchor id="embed-object-embed-flags" />
 ###### Embed Flags
 
-| Flag                       | Value    | Description                                              |
-|----------------------------|----------|----------------------------------------------------------|
-| IS_CONTENT_INVENTORY_ENTRY | `1 << 5` | this embed is a fallback for a reply to an activity card |
+| Flag                       | Value    | Description                                                               |
+|----------------------------|----------|---------------------------------------------------------------------------|
+| CONTAINS_EXPLICIT_CONTENT  | `1 << 4` | this embed's media was flagged as explicit by Discord's content scanning  |
+| IS_CONTENT_INVENTORY_ENTRY | `1 << 5` | this embed is a fallback for a reply to an activity card                  |
+| CONTAINS_GORE_CONTENT      | `1 << 6` | this embed's media was flagged as gore by Discord's content scanning      |
+| CONTAINS_SELF_HARM_CONTENT | `1 << 7` | this embed's media was flagged as self-harm by Discord's content scanning |
+
+<Warning>
+Content scanning can run after the message is sent, so the `CONTAINS_*` flags may not be present on the initial message and can be added later in a [Message Update](/developers/events/gateway-events#message-update) event.
+
+If your app reposts media from users, check the flags on the message you send and in any later Message Update event, and take action, like deleting the message, if the media was flagged.
+</Warning>
 
 <ManualAnchor id="embed-object-embed-video-structure" />
 ###### Embed Video Structure
@@ -542,6 +555,16 @@ The reaction count details object contains a breakdown of normal and super react
 | placeholder_version? | integer | version of the placeholder                                                                                                                          |
 | description?         | string  | description (alt text) for the video                                                                                                                |
 | flags?               | integer | [embed media flags](/developers/resources/message#embed-object-embed-media-flags) combined as a [bitfield](https://en.wikipedia.org/wiki/Bit_field) |
+
+<ManualAnchor id="embed-object-embed-audio-structure" />
+###### Embed Audio Structure
+
+| Field         | Type   | Description                                                        |
+|---------------|--------|--------------------------------------------------------------------|
+| url?          | string | source url of audio                                                |
+| proxy_url?    | string | a proxied url of the audio                                         |
+| content_type? | string | the audio's [media type](https://en.wikipedia.org/wiki/Media_type) |
+| description?  | string | description of the audio                                           |
 
 <ManualAnchor id="embed-object-embed-image-structure" />
 ###### Embed Image Structure
@@ -691,13 +714,24 @@ When editing, you must provide the `id` of each file to keep, and you can option
 <ManualAnchor id="attachment-object-attachment-flags" />
 ###### Attachment Flags
 
-| Flag         | Value    | Description                                                                                                   |
-|--------------|----------|---------------------------------------------------------------------------------------------------------------|
-| IS_CLIP      | `1 << 0` | this attachment is a [Clip from a stream](https://support.discord.com/hc/en-us/articles/16861982215703)       |
-| IS_THUMBNAIL | `1 << 1` | this attachment is the thumbnail of a thread in a media channel, displayed in the grid but not on the message |
-| IS_REMIX     | `1 << 2` | this attachment has been edited using the remix feature on mobile (deprecated)                                |
-| IS_SPOILER   | `1 << 3` | this attachment was marked as a spoiler and is blurred until clicked                                          |
-| IS_ANIMATED  | `1 << 5` | this attachment is an animated image                                                                          |
+| Flag                       | Value    | Description                                                                                                   |
+|----------------------------|----------|---------------------------------------------------------------------------------------------------------------|
+| IS_CLIP                    | `1 << 0` | this attachment is a [Clip from a stream](https://support.discord.com/hc/en-us/articles/16861982215703)       |
+| IS_THUMBNAIL               | `1 << 1` | this attachment is the thumbnail of a thread in a media channel, displayed in the grid but not on the message |
+| IS_REMIX                   | `1 << 2` | this attachment has been edited using the remix feature on mobile (deprecated)                                |
+| IS_SPOILER                 | `1 << 3` | this attachment was marked as a spoiler and is blurred until clicked                                          |
+| CONTAINS_EXPLICIT_CONTENT  | `1 << 4` | this attachment was flagged as explicit by Discord's content scanning                                         |
+| IS_ANIMATED                | `1 << 5` | this attachment is an animated image                                                                          |
+| CONTAINS_GORE_CONTENT      | `1 << 6` | this attachment was flagged as gore by Discord's content scanning                                             |
+| CONTAINS_SELF_HARM_CONTENT | `1 << 7` | this attachment was flagged as self-harm by Discord's content scanning                                        |
+
+<Warning>
+Content scanning can run after the message is sent, so the `CONTAINS_*` flags may not be present on the initial message and can be added later in a [Message Update](/developers/events/gateway-events#message-update) event.
+
+If your app reposts media from users, check the flags on the message you send and in any later Message Update event, and take action, like deleting the message, if the media was flagged.
+
+Attachments in an interaction's resolved data, such as uploads from a [File Upload](/developers/components/reference#file-upload) component or an `attachment` command option, don't include these flags. They're only set once the media is sent in a message.
+</Warning>
 
 ### Channel Mention Object
 
@@ -1216,10 +1250,6 @@ All parameters to this endpoint are optional and nullable.
 <Route method="DELETE">/channels/[\{channel.id\}](/developers/resources/channel#channel-object)/messages/[\{message.id\}](/developers/resources/message#message-object)</Route>
 
 Delete a message. If operating on a guild channel and trying to delete a message that was not sent by the current user, this endpoint requires the `MANAGE_MESSAGES` permission. Returns a 204 empty response on success. Fires a [Message Delete](/developers/events/gateway-events#message-delete) Gateway event.
-
-<Info>
-This endpoint supports the `X-Audit-Log-Reason` header.
-</Info>
 
 ## Bulk Delete Messages
 <Route method="POST">/channels/[\{channel.id\}](/developers/resources/channel#channel-object)/messages/bulk-delete</Route>
