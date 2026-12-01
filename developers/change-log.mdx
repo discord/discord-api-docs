@@ -6,6 +6,16 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="November 30, 2026" tags={["HTTP API", "Gateway"]} rss={{
+    title: "Message Actor Field for Bot Join Messages",
+    description: "Bot join messages now have an actor field containing the user who added the bot."
+}}>
+
+    ## Message Actor Field for Bot Join Messages
+
+    When a bot is added to a server, the `USER_JOIN` system message now has a new `actor` field containing the user who added the bot. This field might be used in other contexts in the future.
+</Update>
+
 <Update label="November 23, 2026" tags={["HTTP API"]} rss={{
     title: "Audio Link Previews",
     description: "Direct links to audio files now display an inline audio player on web, desktop, and mobile."
