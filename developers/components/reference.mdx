@@ -60,6 +60,7 @@ The following is a complete table of available components. Details about each co
 | 21   | [Radio Group](/developers/components/reference#radio-group)               | Single-choice set of options                                   | Interactive | Modal          |
 | 22   | [Checkbox Group](/developers/components/reference#checkbox-group)         | Multi-selectable group of checkboxes                           | Interactive | Modal          |
 | 23   | [Checkbox](/developers/components/reference#checkbox)                     | Single checkbox for yes/no choice                              | Interactive | Modal          |
+| 24   | [Collapsible](/developers/components/reference#collapsible)               | Expandable group of components                                 | Layout      | Message        |
 | 25   | [Overflow Menu](/developers/components/reference#overflow-menu)           | Menu for additional actions                                    | Interactive | Message        |
 | 26   | [Menu Action Item](/developers/components/reference#menu-action-item)     | Action item for an Overflow Menu                               | Interactive | Message        |
 
@@ -1944,6 +1945,7 @@ To use this component in messages you must send the [message flag](/developers/r
 | [Media Gallery](/developers/components/reference#media-gallery) |
 | [Separator](/developers/components/reference#separator)         |
 | [File](/developers/components/reference#file)                   |
+| [Collapsible](/developers/components/reference#collapsible)     |
 
 <ManualAnchor id="container-examples" />
 ###### Examples
@@ -1995,6 +1997,83 @@ To use this component in messages you must send the [message flag](/developers/r
                 "custom_id": "run_away",
                 "label": "Run away!",
                 "style": 4
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  ```
+</Accordion>
+
+--------------
+## Collapsible
+
+A Collapsible is a layout component that lets you expand or collapse groups of components in a message.
+
+<ManualAnchor id="collapsible-structure" />
+###### Collapsible Structure
+
+| Field | Type                                                             | Description                              |
+|-------|------------------------------------------------------------------|------------------------------------------|
+| type  | integer                                                          | `24` for a Collapsible component         |
+| id?   | integer                                                          | Optional identifier for component        |
+| items | array of [Collapsible Item](#collapsible-item-structure) objects | Items displayed in the Collapsible; 1-10 |
+
+<ManualAnchor id="collapsible-item-structure" />
+###### Collapsible Item Structure
+
+| Field        | Type                                                                                                             | Description                                                |
+|--------------|------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
+| label        | string                                                                                                           | The item's title; 1-100 characters                         |
+| description? | string                                                                                                           | An optional description for the item; max 100 characters   |
+| expanded?    | boolean                                                                                                          | Whether the item is expanded by default; defaults to false |
+| components   | array of [Collapsible item child components](/developers/components/reference#collapsible-item-child-components) | Components shown when the item is expanded                 |
+
+<ManualAnchor id="collapsible-item-child-components" />
+###### Collapsible Item Child Components
+
+| Type | Available Component                                             |
+|------|-----------------------------------------------------------------|
+| 1    | [Action Row](/developers/components/reference#action-row)       |
+| 9    | [Section](/developers/components/reference#section)             |
+| 10   | [Text Display](/developers/components/reference#text-display)   |
+| 12   | [Media Gallery](/developers/components/reference#media-gallery) |
+| 13   | [File](/developers/components/reference#file)                   |
+| 14   | [Separator](/developers/components/reference#separator)         |
+
+<ManualAnchor id="collapsible-examples" />
+###### Examples
+
+<Accordion title="Message Example" description="Message create payload with a Collapsible" icon="code">
+  <img src="/images/components/collapsible.webp" alt="A Collapsible with What's new expanded and Known issues collapsed" style={{width: "auto", height: "250px"}} />
+
+  ```jsonc
+  {
+    "flags": 32768, // MessageFlags.IS_COMPONENTS_V2
+    "components": [
+      {
+        "type": 24, // ComponentType.COLLAPSIBLE
+        "items": [
+          {
+            "label": "What's new",
+            "description": "Highlights from this release",
+            "expanded": true,
+            "components": [
+              {
+                "type": 10, // ComponentType.TEXT_DISPLAY
+                "content": "- Search now includes archived threads.\n- You can pin up to three saved searches."
+              }
+            ]
+          },
+          {
+            "label": "Known issues",
+            "description": "Things we're still working on",
+            "components": [
+              {
+                "type": 10, // ComponentType.TEXT_DISPLAY
+                "content": "Saved searches may take a moment to appear on another device."
               }
             ]
           }
