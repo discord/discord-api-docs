@@ -6,6 +6,20 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="December 4, 2026" tags={["HTTP API"]} rss={{
+    title: "AVIF Image Output on the CDN",
+    description: "CDN images can now be requested as AVIF using the .avif extension, including animated images."
+}}>
+
+    ## AVIF Image Output on the CDN
+
+    Images on the CDN, like avatars, icons, banners, and emoji, can now be requested as AVIF by using the `.avif` file extension, the same way as WebP. Animated images can be requested as animated AVIF by adding the `?animated=true` querystring parameter.
+
+    #### Developer Resources
+    - [Image Formats](/developers/reference#image-formatting-image-formats)
+    - [CDN Endpoints](/developers/reference#image-formatting-cdn-endpoints)
+</Update>
+
 <Update label="November 30, 2026" tags={["HTTP API", "Gateway"]} rss={{
     title: "Message Actor Field for Bot Join Messages",
     description: "Bot join messages now have an actor field containing the user who added the bot."
