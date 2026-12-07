@@ -1563,6 +1563,7 @@ Don't hardcode `components` to contain only text components. We may add other co
         ],
         "accessory": {
           "type": 11,  // ComponentType.THUMBNAIL
+          "size": 1,
           "media": {
             "url": "https://websitewithopensourceimages/gamepreview.webp"
           }
@@ -1668,6 +1669,7 @@ To use this component in messages you must send the [message flag](/developers/r
 
 ------------
 ## Thumbnail
+
 A Thumbnail is a content component that displays visual media in a small form-factor.  It is intended as an accessory for
 to other content, and is primarily usable with [sections](/developers/components/reference#section). The media displayed is
 defined by the [unfurled media item](/developers/components/reference#unfurled-media-item) structure, which supports
@@ -1684,13 +1686,25 @@ To use this component, you need to send the [message flag](/developers/resources
 <ManualAnchor id="thumbnail-thumbnail-structure" />
 ###### Thumbnail Structure
 
-| Field        | Type                                                                        | Description                                                                                                    |
-|--------------|-----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| type         | integer                                                                     | `11` for thumbnail component                                                                                   |
-| id?          | integer                                                                     | Optional identifier for component                                                                              |
-| media        | [unfurled media item](/developers/components/reference#unfurled-media-item) | A url or attachment provided as an [unfurled media item](/developers/components/reference#unfurled-media-item) |
-| description? | ?string                                                                     | Alt text for the media, max 1024 characters                                                                    |
-| spoiler?     | boolean                                                                     | Whether the thumbnail should be a spoiler (or blurred out). Defaults to `false`                                |
+| Field        | Type                                                                        | Description                                                                                                         |
+|--------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| type         | integer                                                                     | `11` for thumbnail component                                                                                        |
+| id?          | integer                                                                     | Optional identifier for component                                                                                   |
+| media        | [unfurled media item](/developers/components/reference#unfurled-media-item) | A url or attachment provided as an [unfurled media item](/developers/components/reference#unfurled-media-item)      |
+| description? | ?string                                                                     | Alt text for the media, max 1024 characters                                                                         |
+| spoiler?     | boolean                                                                     | Whether the thumbnail should be a spoiler (or blurred out). Defaults to `false`                                     |
+| size?        | integer                                                                     | [Size of the thumbnail](/developers/components/reference#thumbnail-thumbnail-sizes); Defaults to `LARGE_RESPONSIVE` |
+
+<ManualAnchor id="thumbnail-thumbnail-sizes" />
+###### Thumbnail Sizes
+
+| Name                | Value | Description                  |
+|---------------------|-------|------------------------------|
+| `LARGE_RESPONSIVE`  | 0     | Large, responsive thumbnail  |
+| `LARGE`             | 1     | Large thumbnail              |
+| `MEDIUM_RESPONSIVE` | 2     | Medium, responsive thumbnail |
+| `MEDIUM`            | 3     | Medium thumbnail             |
+| `SMALL`             | 4     | Small thumbnail              |
 
 <ManualAnchor id="thumbnail-examples" />
 ###### Examples
@@ -1720,6 +1734,7 @@ To use this component, you need to send the [message flag](/developers/resources
         ],
         "accessory": {
           "type": 11,  // ComponentType.THUMBNAIL
+          "size": 1,
           "media": {
             "url": "https://websitewithopensourceimages/gamepreview.webp"
           }
