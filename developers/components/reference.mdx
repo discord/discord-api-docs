@@ -63,6 +63,7 @@ The following is a complete table of available components. Details about each co
 | 24   | [Collapsible](/developers/components/reference#collapsible)               | Expandable group of components                                 | Layout      | Message        |
 | 25   | [Overflow Menu](/developers/components/reference#overflow-menu)           | Menu for additional actions                                    | Interactive | Message        |
 | 26   | [Menu Action Item](/developers/components/reference#menu-action-item)     | Action item for an Overflow Menu                               | Interactive | Message        |
+| 28   | [Color Picker](/developers/components/reference#color-picker)             | Color selection input                                          | Interactive | Modal          |
 
 --------------
 ## Anatomy of a Component
@@ -2119,6 +2120,7 @@ The `description` may display above or below the `component` depending on the pl
 | [Radio Group](/developers/components/reference#radio-group)               |
 | [Checkbox Group](/developers/components/reference#checkbox-group)         |
 | [Checkbox](/developers/components/reference#checkbox)                     |
+| [Color Picker](/developers/components/reference#color-picker)             |
 
 <ManualAnchor id="label-label-interaction-response-structure" />
 ###### Label Interaction Response Structure
@@ -2144,6 +2146,7 @@ The `description` may display above or below the `component` depending on the pl
 | [Radio Group](/developers/components/reference#radio-group-interaction-response-structure)                                  |
 | [Checkbox Group](/developers/components/reference#checkbox-group-interaction-response-structure)                            |
 | [Checkbox](/developers/components/reference#checkbox-interaction-response-structure)                                        |
+| [Color Picker](/developers/components/reference#color-picker-interaction-response-structure)                                |
 
 <ManualAnchor id="label-examples" />
 ###### Examples
@@ -2700,6 +2703,115 @@ Selecting a `DEFAULT` or `DANGER` Menu Action Item produces a message component 
   }
 }
 ```
+
+--------------
+## Color Picker
+
+A Color Picker is an interactive component that lets users select a color. Color Pickers are available in modals and must be placed inside a [Label](/developers/components/reference#label).
+
+<ManualAnchor id="color-picker-structure" />
+###### Color Picker Structure
+
+| Field     | Type    | Description                                                          |
+|-----------|---------|----------------------------------------------------------------------|
+| type      | integer | `28` for a Color Picker                                              |
+| id?       | integer | Optional identifier for component                                    |
+| custom_id | string  | Developer-defined identifier for the input; 1-100 characters         |
+| required? | boolean | Whether a color is required to submit the modal (defaults to `true`) |
+| default?  | integer | The color selected by default as a 24-bit RGB integer                |
+
+<ManualAnchor id="color-picker-interaction-response-structure" />
+###### Color Picker Interaction Response Structure
+
+| Field     | Type     | Description                                                                   |
+|-----------|----------|-------------------------------------------------------------------------------|
+| type      | integer  | `28` for a Color Picker                                                       |
+| id        | integer  | Unique identifier for the component                                           |
+| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                  |
+| value     | ?integer | The selected color as a 24-bit RGB integer, or `null` if no color is selected |
+
+<ManualAnchor id="color-picker-examples" />
+###### Examples
+
+<AccordionGroup>
+  <Accordion title="Modal Example" description="Modal create payload with two Color Picker components" icon="code">
+    <img src="/images/components/modal-color-picker.webp" alt="Team Setup modal with a blurple accent color selected and no banner color selected" style={{width: "auto", height: "250px"}} />
+
+    ```jsonc
+    {
+      "type": 9, // InteractionCallbackType.MODAL
+      "data": {
+        "custom_id": "team_setup",
+        "title": "Team Setup",
+        "components": [
+          {
+            "type": 18, // ComponentType.LABEL
+            "id": 1,
+            "label": "Accent color",
+            "description": "Used on your team's cards.",
+            "component": {
+              "type": 28, // ComponentType.COLOR_PICKER
+              "id": 2,
+              "custom_id": "accent_color",
+              "required": true,
+              "default": 5793266 // #5865F2
+            }
+          },
+          {
+            "type": 18, // ComponentType.LABEL
+            "id": 3,
+            "label": "Banner color",
+            "description": "Leave blank to use the accent color.",
+            "component": {
+              "type": 28, // ComponentType.COLOR_PICKER
+              "id": 4,
+              "custom_id": "banner_color",
+              "required": false
+            }
+          }
+        ]
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Modal Submit Interaction Data Example" description="When a user submits a modal containing Color Pickers" icon="code">
+
+    In this example, the user changes the accent color to green and leaves the banner color unset. Each picker returns a single `value`.
+
+    ```jsonc
+    {
+      "type": 5, // InteractionType.MODAL_SUBMIT
+      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      "data": {
+        "custom_id": "team_setup",
+        "components": [
+          {
+            "type": 18, // ComponentType.LABEL
+            "id": 1,
+            "component": {
+              "type": 28, // ComponentType.COLOR_PICKER
+              "id": 2,
+              "custom_id": "accent_color",
+              "value": 5763719 // #57F287
+            }
+          },
+          {
+            "type": 18, // ComponentType.LABEL
+            "id": 3,
+            "component": {
+              "type": 28, // ComponentType.COLOR_PICKER
+              "id": 4,
+              "custom_id": "banner_color",
+              "value": null
+            }
+          }
+        ]
+      }
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
 
 ----------------------
 ## Unfurled Media Item
