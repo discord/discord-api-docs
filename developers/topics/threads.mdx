@@ -117,7 +117,7 @@ Threads can be edited and deleted with the existing `PATCH` and `DELETE` endpoin
 
 - Deleting a thread requires the `MANAGE_THREADS` permission.
 - Editing a thread to set `archived` to `false` requires `SEND_MESSAGES_IN_THREADS`. If `locked` is true, then the user must also have `MANAGE_THREADS`
-- Editing a thread to change the `name`, `archived`, `auto_archive_duration` fields requires `SEND_MESSAGES_IN_THREADS` and either `MANAGE_THREADS` or that the current user is the thread creator
+- Editing a thread to change the `name`, `archived`, `auto_archive_duration` fields requires `SEND_MESSAGES_IN_THREADS` and either `MANAGE_THREADS` or that the current user is the thread creator. If `locked` is true, then `MANAGE_THREADS` is required to make changes
 - Editing a thread to change `rate_limit_per_user` or `locked` requires `MANAGE_THREADS`
 
 ## Age-Restricted Threads
