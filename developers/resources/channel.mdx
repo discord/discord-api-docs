@@ -450,7 +450,7 @@ Requires the `MANAGE_CHANNELS` permission for the guild. Fires a [Channel Update
 <ManualAnchor id="modify-channel-json-params-thread" />
 ###### JSON Params (Thread)
 
-When setting `archived` to `false`, when `locked` is also `false`, only the `SEND_MESSAGES` permission is required.
+When setting `archived` to `false`, when `locked` is also `false`, only the `SEND_MESSAGES_IN_THREADS` permission is required.
 
 Otherwise, requires the `MANAGE_THREADS` permission. Fires a [Thread Update](/developers/events/gateway-events#thread-update) Gateway event. Requires the thread to have `archived` set to `false` or be set to `false` in the request.
 
