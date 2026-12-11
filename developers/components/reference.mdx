@@ -2,13 +2,13 @@
 title: Component Reference
 ---
 
-import { ManualAnchor } from '/snippets/manualanchor.jsx'
+import {ManualAnchor} from '/snippets/manualanchor.jsx'
 
 This document serves as a comprehensive reference for all available components. It covers three main categories:
 
-- **Layout Components** - For organizing and structuring content (Action Rows, Sections, Containers)
+- **Layout Components** - For organizing and structuring content (Action Rows, Sections, Containers, Collapsibles)
 - **Content Components** - For displaying static text, images, and files (Text Display, Media Gallery, Thumbnails)
-- **Interactive Components** - For user interactions (Buttons, Select Menus, Text Input)
+- **Interactive Components** - For user interactions (Buttons, Select Menus, Overflow Menus, Text Input)
 
 To use these components, you need to send the [message flag](/developers/resources/message#message-object-message-flags) `1 << 15` (IS_COMPONENTS_V2) which can be sent on a per-message basis. Once a message has been sent with this flag, it can't be removed from that message. This enables the new components system with the following changes:
 
@@ -114,15 +114,15 @@ Action Rows can contain one of the following:
 <ManualAnchor id="action-row-action-row-child-components" />
 ###### Action Row Child Components
 
-| Available Components                                                      | Description                                                 |
-|---------------------------------------------------------------------------|-------------------------------------------------------------|
-| [Button](/developers/components/reference#button)                         | An Action Row can contain up to 5 buttons or overflow menus |
-| [Overflow Menu](/developers/components/reference#overflow-menu)           | An Overflow Menu can be used like a button in an Action Row |
-| [String Select](/developers/components/reference#string-select)           | A single String Select                                      |
-| [User Select](/developers/components/reference#user-select)               | A single User Select                                        |
-| [Role Select](/developers/components/reference#role-select)               | A single Role Select                                        |
-| [Mentionable Select](/developers/components/reference#mentionable-select) | A single Mentionable Select                                 |
-| [Channel Select](/developers/components/reference#channel-select)         | A single Channel Select                                     |
+| Available Components                                                      | Description                                 |
+|---------------------------------------------------------------------------|---------------------------------------------|
+| [Button](/developers/components/reference#button)                         | Up to 5 Buttons and Overflow Menus combined |
+| [Overflow Menu](/developers/components/reference#overflow-menu)           | Up to 5 Buttons and Overflow Menus combined |
+| [String Select](/developers/components/reference#string-select)           | A single String Select                      |
+| [User Select](/developers/components/reference#user-select)               | A single User Select                        |
+| [Role Select](/developers/components/reference#role-select)               | A single Role Select                        |
+| [Mentionable Select](/developers/components/reference#mentionable-select) | A single Mentionable Select                 |
+| [Channel Select](/developers/components/reference#channel-select)         | A single Channel Select                     |
 
 <ManualAnchor id="action-row-examples" />
 ###### Examples
@@ -1563,7 +1563,6 @@ Don't hardcode `components` to contain only text components. We may add other co
         ],
         "accessory": {
           "type": 11,  // ComponentType.THUMBNAIL
-          "size": 1,
           "media": {
             "url": "https://websitewithopensourceimages/gamepreview.webp"
           }
@@ -1669,7 +1668,6 @@ To use this component in messages you must send the [message flag](/developers/r
 
 ------------
 ## Thumbnail
-
 A Thumbnail is a content component that displays visual media in a small form-factor.  It is intended as an accessory for
 to other content, and is primarily usable with [sections](/developers/components/reference#section). The media displayed is
 defined by the [unfurled media item](/developers/components/reference#unfurled-media-item) structure, which supports
@@ -1686,31 +1684,33 @@ To use this component, you need to send the [message flag](/developers/resources
 <ManualAnchor id="thumbnail-thumbnail-structure" />
 ###### Thumbnail Structure
 
-| Field        | Type                                                                        | Description                                                                                                         |
-|--------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| type         | integer                                                                     | `11` for thumbnail component                                                                                        |
-| id?          | integer                                                                     | Optional identifier for component                                                                                   |
-| media        | [unfurled media item](/developers/components/reference#unfurled-media-item) | A url or attachment provided as an [unfurled media item](/developers/components/reference#unfurled-media-item)      |
-| description? | ?string                                                                     | Alt text for the media, max 1024 characters                                                                         |
-| spoiler?     | boolean                                                                     | Whether the thumbnail should be a spoiler (or blurred out). Defaults to `false`                                     |
-| size?        | integer                                                                     | [Size of the thumbnail](/developers/components/reference#thumbnail-thumbnail-sizes); Defaults to `LARGE_RESPONSIVE` |
+| Field        | Type                                                                        | Description                                                                                                        |
+|--------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| type         | integer                                                                     | `11` for thumbnail component                                                                                       |
+| id?          | integer                                                                     | Optional identifier for component                                                                                  |
+| media        | [unfurled media item](/developers/components/reference#unfurled-media-item) | A url or attachment provided as an [unfurled media item](/developers/components/reference#unfurled-media-item)     |
+| description? | ?string                                                                     | Alt text for the media, max 1024 characters                                                                        |
+| spoiler?     | boolean                                                                     | Whether the thumbnail should be a spoiler (or blurred out). Defaults to `false`                                    |
+| size?        | integer                                                                     | A [thumbnail size](/developers/components/reference#thumbnail-thumbnail-sizes). Defaults to `0` (Large Responsive) |
 
 <ManualAnchor id="thumbnail-thumbnail-sizes" />
 ###### Thumbnail Sizes
 
-| Name                | Value | Description                  |
-|---------------------|-------|------------------------------|
-| `LARGE_RESPONSIVE`  | 0     | Large, responsive thumbnail  |
-| `LARGE`             | 1     | Large thumbnail              |
-| `MEDIUM_RESPONSIVE` | 2     | Medium, responsive thumbnail |
-| `MEDIUM`            | 3     | Medium thumbnail             |
-| `SMALL`             | 4     | Small thumbnail              |
+Thumbnails are square. Responsive sizes switch to a smaller size when the message has less room to display.
+
+| Name              | Value |
+|-------------------|-------|
+| Large Responsive  | 0     |
+| Large             | 1     |
+| Medium Responsive | 2     |
+| Medium            | 3     |
+| Small             | 4     |
 
 <ManualAnchor id="thumbnail-examples" />
 ###### Examples
 
 <Accordion title="Message Example" description="Message create payload with a Thumbnail component (via Section)" icon="code">
-  <img src="/images/components/section.webp" alt="Example of a Thumbnail in a Section from the code below" style={{width: "450px", height: "auto"}} />
+  {/* TODO(screenshot) */}
 
   ```jsonc
   {
@@ -2026,28 +2026,40 @@ To use this component in messages you must send the [message flag](/developers/r
 --------------
 ## Collapsible
 
-A Collapsible is a layout component that lets you expand or collapse groups of components in a message.
+A Collapsible is a top-level layout component that groups components into one or more items. Each item has a label and an optional description, and users can click an item to show or hide its components.
 
-<ManualAnchor id="collapsible-structure" />
+Collapsibles are available in messages and can be placed at the top level or inside a [Container](/developers/components/reference#container). They can't be placed inside another Collapsible.
+
+Expanding or collapsing an item happens only on the user's client and doesn't send an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app. Each user can expand and collapse items independently, and multiple items can be expanded at the same time.
+
+The Collapsible and the components within its items count toward the message's 40 total component limit. The Collapsible Items themselves don't.
+
+<Info>
+To use this component in messages you must send the [message flag](/developers/resources/message#message-object-message-flags) `1 << 15` (IS_COMPONENTS_V2) which can be activated on a per-message basis.
+</Info>
+
+<ManualAnchor id="collapsible-collapsible-structure" />
 ###### Collapsible Structure
 
-| Field | Type                                                             | Description                              |
-|-------|------------------------------------------------------------------|------------------------------------------|
-| type  | integer                                                          | `24` for a Collapsible component         |
-| id?   | integer                                                          | Optional identifier for component        |
-| items | array of [Collapsible Item](#collapsible-item-structure) objects | Items displayed in the Collapsible; 1-10 |
+| Field | Type                                                                                                  | Description                       |
+|-------|-------------------------------------------------------------------------------------------------------|-----------------------------------|
+| type  | integer                                                                                               | `24` for collapsible component    |
+| id?   | integer                                                                                               | Optional identifier for component |
+| items | array of [collapsible items](/developers/components/reference#collapsible-collapsible-item-structure) | 1 to 10 collapsible items         |
 
-<ManualAnchor id="collapsible-item-structure" />
+<ManualAnchor id="collapsible-collapsible-item-structure" />
 ###### Collapsible Item Structure
 
-| Field        | Type                                                                                                             | Description                                                |
-|--------------|------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| label        | string                                                                                                           | The item's title; 1-100 characters                         |
-| description? | string                                                                                                           | An optional description for the item; max 100 characters   |
-| expanded?    | boolean                                                                                                          | Whether the item is expanded by default; defaults to false |
-| components   | array of [Collapsible item child components](/developers/components/reference#collapsible-item-child-components) | Components shown when the item is expanded                 |
+| Field        | Type                                                                                                                         | Description                                                                            |
+|--------------|------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| label        | string                                                                                                                       | Text displayed for the item; 1-100 characters                                          |
+| description? | string                                                                                                                       | Text displayed below the label; 1-100 characters                                       |
+| expanded?    | boolean                                                                                                                      | Whether the item is expanded when the message is first displayed (defaults to `false`) |
+| components   | array of [collapsible item child components](/developers/components/reference#collapsible-collapsible-item-child-components) | Components shown when the item is expanded; at least 1                                 |
 
-<ManualAnchor id="collapsible-item-child-components" />
+The `label` and `description` are displayed as plain text and don't support markdown. Long labels are truncated to one line and descriptions to two lines.
+
+<ManualAnchor id="collapsible-collapsible-item-child-components" />
 ###### Collapsible Item Child Components
 
 | Type | Available Component                                             |
@@ -2063,7 +2075,7 @@ A Collapsible is a layout component that lets you expand or collapse groups of c
 ###### Examples
 
 <Accordion title="Message Example" description="Message create payload with a Collapsible" icon="code">
-  <img src="/images/components/collapsible.webp" alt="A Collapsible with What's new expanded and Known issues collapsed" style={{width: "auto", height: "250px"}} />
+  {/* TODO(screenshot) */}
 
   ```jsonc
   {
@@ -2161,7 +2173,7 @@ The `description` may display above or below the `component` depending on the pl
 | [Radio Group](/developers/components/reference#radio-group-interaction-response-structure)                                  |
 | [Checkbox Group](/developers/components/reference#checkbox-group-interaction-response-structure)                            |
 | [Checkbox](/developers/components/reference#checkbox-interaction-response-structure)                                        |
-| [Color Picker](/developers/components/reference#color-picker-interaction-response-structure)                                |
+| [Color Picker](/developers/components/reference#color-picker-color-picker-interaction-response-structure)                   |
 
 <ManualAnchor id="label-examples" />
 ###### Examples
@@ -2598,32 +2610,38 @@ While you can't set a checkbox as required, you can use a [Checkbox Group](/deve
 --------------
 ## Overflow Menu
 
-An Overflow Menu is an interactive component that displays grouped [Menu Action Items](/developers/components/reference#menu-action-item). Selecting an item sends an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app, unless the item uses the `LINK` style.
+An Overflow Menu is an interactive component that displays as a button and, when clicked, opens a menu of [Menu Action Items](/developers/components/reference#menu-action-item). Menu Action Items can be organized into groups, each with an optional label. Clicking a Menu Action Item sends an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app, unless it's a link item.
 
-Overflow Menus can be placed in an [Action Row](/developers/components/reference#action-row) or in a [Section](/developers/components/reference#section)'s `accessory` field.
+Overflow Menus are available in messages. They must be placed inside an [Action Row](/developers/components/reference#action-row) or a [Section](/developers/components/reference#section)'s `accessory` field. In an Action Row they can be combined with other Buttons and Overflow Menus, but not with select menus.
+
+The Overflow Menu and each of its Menu Action Items count toward the message's 40 total component limit.
+
+<Info>
+To use this component in messages you must send the [message flag](/developers/resources/message#message-object-message-flags) `1 << 15` (IS_COMPONENTS_V2) which can be activated on a per-message basis.
+</Info>
 
 <ManualAnchor id="overflow-menu-overflow-menu-structure" />
 ###### Overflow Menu Structure
 
-| Field  | Type                                                                          | Description                        |
-|--------|-------------------------------------------------------------------------------|------------------------------------|
-| type   | integer                                                                       | `25` for an Overflow Menu          |
-| id?    | integer                                                                       | Optional identifier for component  |
-| groups | array of [Overflow Menu Groups](#overflow-menu-overflow-menu-group-structure) | Groups of menu action items; max 8 |
+| Field  | Type                                                                                                          | Description                                              |
+|--------|---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+| type   | integer                                                                                                       | `25` for overflow menu component                         |
+| id?    | integer                                                                                                       | Optional identifier for component                        |
+| groups | array of [Overflow Menu Groups](/developers/components/reference#overflow-menu-overflow-menu-group-structure) | 1 to 8 groups; max 8 Menu Action Items across all groups |
 
 <ManualAnchor id="overflow-menu-overflow-menu-group-structure" />
 ###### Overflow Menu Group Structure
 
-| Field      | Type                                                                                                       | Description                                     |
-|------------|------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
-| label?     | string                                                                                                     | Optional label for the group; max 80 characters |
-| components | array of [Menu Action Items](/developers/components/reference#menu-action-item-menu-action-item-structure) | Menu action items in this group; max 8          |
+| Field      | Type                                                                                                       | Description                                            |
+|------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| label?     | string                                                                                                     | Header text displayed above the group; 1-80 characters |
+| components | array of [Menu Action Items](/developers/components/reference#menu-action-item-menu-action-item-structure) | 1 to 8 Menu Action Items                               |
 
 <ManualAnchor id="overflow-menu-examples" />
 ###### Examples
 
 <Accordion title="Message Example" description="Message create payload with an Overflow Menu" icon="code">
-  <img src="/images/components/overflow-menu.webp" alt="Example of an Overflow Menu with grouped actions" style={{width: "auto", height: "250px"}} />
+  {/* TODO(screenshot) */}
 
   ```jsonc
   {
@@ -2674,83 +2692,92 @@ Overflow Menus can be placed in an [Action Row](/developers/components/reference
 --------------
 ## Menu Action Item
 
-A Menu Action Item is an action in an [Overflow Menu](/developers/components/reference#overflow-menu). `DEFAULT` and `DANGER` items send an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app when selected. `LINK` items open a URL.
+A Menu Action Item is an interactive component that represents a single action in an [Overflow Menu](/developers/components/reference#overflow-menu). Like a [Button](/developers/components/reference#button), it sends an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app when clicked, unless it's a link item.
+
+Menu Action Items must be placed inside an [Overflow Menu group](/developers/components/reference#overflow-menu-overflow-menu-group-structure).
 
 <ManualAnchor id="menu-action-item-menu-action-item-structure" />
 ###### Menu Action Item Structure
 
-| Field        | Type                                                      | Description                                                                              |
-|--------------|-----------------------------------------------------------|------------------------------------------------------------------------------------------|
-| type         | integer                                                   | `26` for a Menu Action Item                                                              |
-| id?          | integer                                                   | Optional identifier for component                                                        |
-| custom_id?   | string                                                    | Developer-defined identifier for the item; 1-100 characters; returned in the interaction |
-| label        | string                                                    | Text displayed for the item; max 80 characters                                           |
-| style        | integer                                                   | The [Menu Action Item Style](#menu-action-item-menu-action-item-styles)                  |
-| description? | string                                                    | Additional text displayed below the label; max 100 characters                            |
-| url?         | string                                                    | URL to open; required for the `LINK` style                                               |
-| emoji?       | partial [emoji](/developers/resources/emoji#emoji-object) | `name`, `id`, and `animated`                                                             |
-| disabled?    | boolean                                                   | Whether the item is disabled (defaults to `false`)                                       |
+| Field        | Type                                                      | Description                                                                                                             |
+|--------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| type         | integer                                                   | `26` for menu action item component                                                                                     |
+| id?          | integer                                                   | Optional identifier for component                                                                                       |
+| custom_id?   | string                                                    | Developer-defined identifier for the item; 1-100 characters                                                             |
+| label        | string                                                    | Text that appears on the item; 1-80 characters                                                                          |
+| style?       | integer                                                   | A [menu action item style](/developers/components/reference#menu-action-item-menu-action-item-styles) (defaults to `1`) |
+| description? | string                                                    | Text that appears below the label; 1-100 characters                                                                     |
+| url?         | string                                                    | URL for link-style items; max 512 characters                                                                            |
+| emoji?       | partial [emoji](/developers/resources/emoji#emoji-object) | `name`, `id`, and `animated`                                                                                            |
+| disabled?    | boolean                                                   | Whether the item is disabled (defaults to `false`)                                                                      |
 
-`DEFAULT` and `DANGER` items require `custom_id`. `LINK` items require `url` and do not send an interaction.
+Menu Action Item styles define what fields are valid for an item. Non-link items **must** have a `custom_id`, and cannot have a `url`. Link items **must** have a `url`, and cannot have a `custom_id`. Link items do not send an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app when clicked.
 
 <ManualAnchor id="menu-action-item-menu-action-item-styles" />
 ###### Menu Action Item Styles
 
-| Name    | Value | Action                                        | Required Field |
-|---------|-------|-----------------------------------------------|----------------|
-| Default | 1     | Sends an interaction when selected            | `custom_id`    |
-| Danger  | 2     | Sends an interaction for a destructive action | `custom_id`    |
-| Link    | 3     | Navigates to a URL                            | `url`          |
+| Name    | Value | Action                                   | Required Field |
+|---------|-------|------------------------------------------|----------------|
+| Default | 1     | A standard action                        | `custom_id`    |
+| Danger  | 2     | An action with irreversible consequences | `custom_id`    |
+| Link    | 3     | Navigates to a URL                       | `url`          |
 
-<ManualAnchor id="menu-action-item-interaction-response-structure" />
-###### Menu Action Item Interaction Response Structure
+<ManualAnchor id="menu-action-item-examples" />
+###### Examples
 
-Selecting a `DEFAULT` or `DANGER` Menu Action Item produces a message component interaction. Its data includes the selected item's `component_type`, `id`, and `custom_id`:
+<Accordion title="Message Interaction Response Example" description="When a user clicks a Menu Action Item in a message" icon="code">
 
-```jsonc
-{
-  "type": 3, // InteractionType.MESSAGE_COMPONENT
-  ...additionalInteractionFields, // See the interaction reference for all fields
-  "data": {
-    "component_type": 26, // ComponentType.MENU_ACTION_ITEM
-    "id": 2,
-    "custom_id": "edit"
+  When a user clicks a Menu Action Item, this is the basic form of the interaction data payload you will receive. The full payload
+  is available in the [interaction](/developers/interactions/receiving-and-responding#interaction-object-interaction-structure) reference.
+
+  ```jsonc
+  {
+    "type": 3, // InteractionType.MESSAGE_COMPONENT
+    ...additionalInteractionFields, // See the Interaction documentation for all fields
+
+    "data": {
+      "component_type": 26, // ComponentType.MENU_ACTION_ITEM
+      "id": 3,
+      "custom_id": "edit"
+    }
   }
-}
-```
+  ```
+</Accordion>
 
 --------------
 ## Color Picker
 
-A Color Picker is an interactive component that lets users select a color. Color Pickers are available in modals and must be placed inside a [Label](/developers/components/reference#label).
+A Color Picker is an interactive component that allows users to choose a color in modals. Color Pickers are available in modals and must be placed inside a [Label](/developers/components/reference#label).
 
-<ManualAnchor id="color-picker-structure" />
+Colors are represented as an RGB integer from `0x000000` to `0xFFFFFF`. Transparency isn't supported.
+
+<ManualAnchor id="color-picker-color-picker-structure" />
 ###### Color Picker Structure
 
-| Field     | Type    | Description                                                          |
-|-----------|---------|----------------------------------------------------------------------|
-| type      | integer | `28` for a Color Picker                                              |
-| id?       | integer | Optional identifier for component                                    |
-| custom_id | string  | Developer-defined identifier for the input; 1-100 characters         |
-| required? | boolean | Whether a color is required to submit the modal (defaults to `true`) |
-| default?  | integer | The color selected by default as a 24-bit RGB integer                |
+| Field     | Type     | Description                                                                    |
+|-----------|----------|--------------------------------------------------------------------------------|
+| type      | integer  | `28` for a Color Picker                                                        |
+| id?       | integer  | Optional identifier for component                                              |
+| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                   |
+| required? | boolean  | Whether a color is required to submit the modal (defaults to `true`)           |
+| default?  | ?integer | Color that is pre-selected when the modal opens, from `0x000000` to `0xFFFFFF` |
 
-<ManualAnchor id="color-picker-interaction-response-structure" />
+<ManualAnchor id="color-picker-color-picker-interaction-response-structure" />
 ###### Color Picker Interaction Response Structure
 
-| Field     | Type     | Description                                                                   |
-|-----------|----------|-------------------------------------------------------------------------------|
-| type      | integer  | `28` for a Color Picker                                                       |
-| id        | integer  | Unique identifier for the component                                           |
-| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                  |
-| value     | ?integer | The selected color as a 24-bit RGB integer, or `null` if no color is selected |
+| Field     | Type     | Description                                                                                       |
+|-----------|----------|---------------------------------------------------------------------------------------------------|
+| type      | integer  | `28` for a Color Picker                                                                           |
+| id        | integer  | Unique identifier for the component                                                               |
+| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                                      |
+| value     | ?integer | The selected color as an RGB integer, or `null` if `required` is `false` and no color is selected |
 
 <ManualAnchor id="color-picker-examples" />
 ###### Examples
 
 <AccordionGroup>
   <Accordion title="Modal Example" description="Modal create payload with two Color Picker components" icon="code">
-    <img src="/images/components/modal-color-picker.webp" alt="Team Setup modal with a blurple accent color selected and no banner color selected" style={{width: "auto", height: "250px"}} />
+    {/* TODO(screenshot) */}
 
     ```jsonc
     {
