@@ -6,6 +6,28 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="December 17, 2026" tags={["Interactions", "Components"]} rss={{
+    title: "Overflow Menus, Collapsibles, Color Pickers, and Thumbnail Sizes",
+    description: "New message components for menus of actions and expandable content, a Color Picker for modals, and a size field for Thumbnails."
+}}>
+
+    ## Overflow Menus, Collapsibles, Color Pickers, and Thumbnail Sizes
+
+    We're introducing new components for messages and modals, along with a new way to size Thumbnails.
+
+    #### The New Components
+
+    - [**Overflow Menu**](/developers/components/reference#overflow-menu): A button that opens a menu of up to 8 grouped [**Menu Action Items**](/developers/components/reference#menu-action-item). Overflow Menus can be placed in Action Rows alongside Buttons or as a Section accessory.
+    - [**Collapsible**](/developers/components/reference#collapsible): A layout component with items that users can expand to show or collapse to hide the components inside them.
+    - [**Color Picker**](/developers/components/reference#color-picker): A modal component for choosing a color, returned to your app as an RGB integer. Color Pickers must be placed inside a [**Label**](/developers/components/reference#label).
+
+    Overflow Menus and Collapsibles require the `IS_COMPONENTS_V2` [message flag](/developers/resources/message#message-object-message-flags).
+
+    #### Thumbnail Sizes
+
+    [Thumbnails](/developers/components/reference#thumbnail) have a new `size` field to control how large they display. The default size is responsive and displays smaller on narrower layouts, such as on mobile.
+</Update>
+
 <Update label="December 4, 2026" tags={["HTTP API"]} rss={{
     title: "AVIF Image Output on the CDN",
     description: "CDN images can now be requested as AVIF using the .avif extension, including animated images."
