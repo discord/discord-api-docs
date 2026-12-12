@@ -2749,18 +2749,18 @@ Menu Action Item styles define what fields are valid for an item. Non-link items
 
 A Color Picker is an interactive component that allows users to choose a color in modals. Color Pickers are available in modals and must be placed inside a [Label](/developers/components/reference#label).
 
-Colors are represented as an RGB integer from `0x000000` to `0xFFFFFF`. Transparency isn't supported.
+Colors are represented as an RGB integer from `0x000000` (`0`) to `0xFFFFFF` (`16777215`). Transparency isn't supported.
 
 <ManualAnchor id="color-picker-color-picker-structure" />
 ###### Color Picker Structure
 
-| Field     | Type     | Description                                                                    |
-|-----------|----------|--------------------------------------------------------------------------------|
-| type      | integer  | `28` for a Color Picker                                                        |
-| id?       | integer  | Optional identifier for component                                              |
-| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                   |
-| required? | boolean  | Whether a color is required to submit the modal (defaults to `true`)           |
-| default?  | ?integer | Color that is pre-selected when the modal opens, from `0x000000` to `0xFFFFFF` |
+| Field     | Type     | Description                                                                                       |
+|-----------|----------|---------------------------------------------------------------------------------------------------|
+| type      | integer  | `28` for a Color Picker                                                                           |
+| id?       | integer  | Optional identifier for component                                                                 |
+| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                                      |
+| required? | boolean  | Whether a color is required to submit the modal (defaults to `true`)                              |
+| default?  | ?integer | Color that is pre-selected when the modal opens, from `0x000000` (`0`) to `0xFFFFFF` (`16777215`) |
 
 <ManualAnchor id="color-picker-color-picker-interaction-response-structure" />
 ###### Color Picker Interaction Response Structure
