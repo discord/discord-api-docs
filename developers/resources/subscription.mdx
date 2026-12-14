@@ -80,3 +80,9 @@ Returns all subscriptions containing the SKU, filtered by user. Returns a list o
 <Route method="GET">/skus/[\{sku.id\}](/developers/resources/sku#sku-object)/subscriptions/[\{subscription.id\}](/developers/resources/subscription#subscription-object)</Route>
 
 Get a subscription by its ID. Returns a [subscription](/developers/resources/subscription#subscription-object) object.
+
+### Query String Params
+
+| Field    | Type      | Description                                                   | Default |
+|----------|-----------|---------------------------------------------------------------|---------|
+| user_id? | snowflake | User ID of the subscriber. Required except for OAuth queries. | absent  |
