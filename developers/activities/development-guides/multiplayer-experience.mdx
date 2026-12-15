@@ -235,7 +235,7 @@ if payload_data['expires_at'] < int(time.time()):
     abort(401, 'expired proxy token')
 
 try:
-    verify_key.verify(payload_bytes, bytes.fromhex(signature))
+    verify_key.verify(payload_bytes, base64.b64decode(signature))
 except BadSignatureError:
     abort(401, 'invalid request signature')
 ```
