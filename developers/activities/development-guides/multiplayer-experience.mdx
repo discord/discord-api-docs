@@ -179,15 +179,15 @@ The decoded `X-Discord-Proxy-Payload`:
 }
 ```
 
-| Field          | Type      | Description                                                                       |
-|----------------|-----------|-----------------------------------------------------------------------------------|
-| application_id | snowflake | the application the session belongs to. Confirm it matches yours                  |
-| user_id        | snowflake | the user who made the request                                                     |
-| channel_id?    | snowflake | the channel the app was launched in                                               |
-| guild_id?      | snowflake | the guild the app was launched in. Not present for launches outside of a guild    |
-| is_developer   | boolean   | marks a developer session. Do not use it to grant privileges in production        |
-| created_at     | integer   | Unix timestamp of when the payload was issued. Matches `X-Signature-Timestamp`    |
-| expires_at     | integer   | Unix timestamp of when the payload stops being valid, 12 hours after `created_at` |
+| Field          | Type      | Description                                                                                             |
+|----------------|-----------|---------------------------------------------------------------------------------------------------------|
+| application_id | snowflake | the application the session belongs to. Confirm it matches yours                                        |
+| user_id        | snowflake | the user who made the request                                                                           |
+| channel_id?    | snowflake | the channel the app was launched in                                                                     |
+| guild_id?      | snowflake | the guild the app was launched in. Not present for launches outside of a guild                          |
+| is_developer   | boolean   | marks a developer session used only during app testing. Do not use it to grant privileges in production |
+| created_at     | integer   | Unix timestamp of when the payload was issued. Matches `X-Signature-Timestamp`                          |
+| expires_at     | integer   | Unix timestamp of when the payload stops being valid, 12 hours after `created_at`                       |
 
 To get the user's guild-specific information, call [Get Guild Member](/developers/resources/guild#get-guild-member) with your bot token, using `guild_id` and `user_id`. This requires no OAuth2 scopes, only that your app's bot is in the guild.
 
