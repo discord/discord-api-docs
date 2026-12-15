@@ -6,6 +6,38 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="December 14, 2026" tags={["Discord Social SDK"]} rss={{
+    title: "Discord Social SDK Hotfixes 1.11.25595, 1.10.25569 & 1.9.25582",
+    description: "Hotfix releases across the 1.9, 1.10, and 1.11 branches fixing missed callbacks, lobby and messaging callback issues, rare crashes on Windows and PS5, and Android foreground service problems, plus iOS App Store fixes."
+}}>
+  ## Discord Social SDK hotfixes: 1.11.25595, 1.10.25569, 1.9.25582
+
+  New hotfix builds are out for the three latest minor versions. Download them from the Social SDK page in the Developer Portal. Supported console platform SDK versions (GDK, PS4, PS5) are the same as each version's previous release.
+
+  ### 1.11.25595, 1.10.25569, 1.9.25582
+  - **Callbacks:** no longer skipped when one gateway event completes several pending requests (e.g. deleting the same message twice)
+  - **Lobbies:** [`Client::LeaveLobby`] callbacks now fire even if the removal was lost across a reconnect
+  - **Messaging:** [`Client::DeleteUserMessage`] no longer calls back more than once when the delete fails
+  - **Windows:** fixed a rare HTTP client crash when a response arrived with no request waiting
+  - **PS5:** fixed a rare crash when the RTC latency probe couldn't start; the SDK now skips the probe and logs an error
+  - **Android:** the foreground service declares only the `microphone` type (Google Play rejects `FOREGROUND_SERVICE_MEDIA_PLAYBACK` for games), starts only once `RECORD_AUDIO` is granted, and no longer crashes if Android refuses it
+
+  ### 1.10.25569
+  These fixes are only in 1.10.25569:
+  - [`Client::SetApplicationId`] immediately updates presence sent to the Discord desktop client
+  - **iOS:** fixed the Krisp xcframework shipping an empty binary; Unreal apps now embed it
+  - **macOS:** minimum version raised from 10.15 to 12.0
+
+  ### 1.9.25582
+  These fixes are only in 1.9.25582:
+  - **Android:** native libraries align RELRO to 16 KB, so they load on 16 KB page-size devices (Google Play requirement)
+  - **iOS:** the web-auth session no longer overrides the host app's `ASWebAuthenticationSession` presentation delegate, which could crash during OAuth
+  - **iOS:** added a `PrivacyInfo.xcprivacy` privacy manifest (App Store requirement)
+  - **iOS:** fixed the Krisp xcframework shipping an empty binary; Unity and Unreal apps now embed it
+
+  [Full details are available in the release notes.](https://discord.com/developers/docs/social-sdk/release_notes.html)
+</Update>
+
 <Update label="December 10, 2026" tags={["Platform", "Activities", "Interactions"]} rss={{
     title: "Age-Restricted Labels for Apps",
     description: "Label your app (including claimed games) as age-restricted in the Developer Portal and see its age-restricted status. The Activities age-gate toggle is being retired."
@@ -4824,6 +4856,7 @@ A new release of the Discord Social SDK is now available, with the following upd
 [`Client`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a91716140c699d8ef0bdf6bfd7ee0ae13
 [`Client::AddLogCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#af78996cff24a40f5dc7066beed16692c
 [`Client::CreateOrJoinLobbyWithMetadata`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a06dd3809b9a4859e8a3796c83e343be2
+[`Client::DeleteUserMessage`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a2d5710f9d38ec0cf077d700365833cb3
 [`Client::ExchangeChildToken`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a495a566355061ae82a649ccf688b1308
 [`Client::GetCurrentUser`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a7edea2a3dfe9ae560d5fa5ba8663b5cc
 [`Client::GetCurrentUserV2`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ae52259570ba657252d91f5580636fe5d
@@ -4835,6 +4868,7 @@ A new release of the Discord Social SDK is now available, with the following upd
 [`Client::GetUserMessageSummaries`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a32dafc20ff1f99b019e40bdc81f46dde
 [`Client::GetUserMessagesWithLimit`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a054a758a76c5873b38a4d79651a5f26c
 [`Client::JoinLinkedLobbyGuild`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a54ec764e72e168de419ac14e24e8fc60
+[`Client::LeaveLobby`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a8c78f797240b35d721383461a2e62926
 [`Client::OpenConnectedGamesSettingsInDiscord`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a24f268f5eebe9919a3f774354eb577e0
 [`Client::RegisterAuthorizeRequestCallback`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#a5f34b873e127a446c9ab549e4588ccd7
 [`Client::RegisterLaunchCommand`]: https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html#ab9c86e52f15246f53fda62abfaad7d73
