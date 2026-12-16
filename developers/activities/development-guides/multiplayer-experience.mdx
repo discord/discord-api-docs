@@ -151,15 +151,57 @@ With this API, the activity's backend can verify that a client is in fact in an 
 
 ### Validating Proxy Request Headers
 
-For apps that want additional security validation, Discord provides an optional proxy authentication system. When your embedded app makes requests through Discord's proxy, each request can include cryptographic headers that prove the request's authenticity.
+With proxy authentication, Discord's proxy signs each request your embedded app makes and tells your server which user made it. Once you verify the signature, your server can trust the user, channel, and guild IDs in the payload without running an OAuth2 flow.
+
+<Info>
+Proxy authentication is in beta. Turn it on in your app's [Activities settings](https://discord.com/developers/applications/select/embedded/settings) in the Developer Portal. For Activities, the [Activity Instance API](#using-the-activity-instance-api) is a stable alternative.
+</Info>
 
 Each proxy-authenticated request is sent with the following headers:
 
-- `X-Signature-Ed25519` as a cryptographic signature
-- `X-Signature-Timestamp` as a Unix timestamp 
-- `X-Discord-Proxy-Payload` as a base64-encoded payload containing user context
+- `X-Signature-Ed25519` as a base64-encoded Ed25519 signature
+- `X-Signature-Timestamp` as a Unix timestamp
+- `X-Discord-Proxy-Payload` as a base64-encoded JSON payload
 
-If you choose to use proxy authentication, you can validate these headers to ensure requests are legitimate. If the signature fails validation, your app should respond with a `401` error code.
+#### Proxy Payload
+
+The decoded `X-Discord-Proxy-Payload`:
+
+```json
+{
+  "application_id": "1234567890",
+  "user_id": "9876543210",
+  "channel_id": "1234567890",
+  "guild_id": "9876543210",
+  "is_developer": false,
+  "created_at": 1756742400,
+  "expires_at": 1756785600
+}
+```
+
+| Field          | Type      | Description                                                                                             |
+|----------------|-----------|---------------------------------------------------------------------------------------------------------|
+| application_id | snowflake | the application the session belongs to. Confirm it matches yours                                        |
+| user_id        | snowflake | the user who made the request                                                                           |
+| channel_id?    | snowflake | the channel the app was launched in                                                                     |
+| guild_id?      | snowflake | the guild the app was launched in. Not present for launches outside of a guild                          |
+| is_developer   | boolean   | marks a developer session used only during app testing. Do not use it to grant privileges in production |
+| created_at     | integer   | Unix timestamp of when the payload was issued. Matches `X-Signature-Timestamp`                          |
+| expires_at     | integer   | Unix timestamp of when the payload stops being valid, 12 hours after `created_at`                       |
+
+To get the user's guild-specific information, call [Get Guild Member](/developers/resources/guild#get-guild-member) with your bot token, using `guild_id` and `user_id`. This requires no OAuth2 scopes, only that your app's bot is in the guild.
+
+#### Validating the Headers
+
+Validate these headers before trusting the payload. If validation fails, respond with a `401` error code.
+
+<Note>
+The signed message is the decoded payload on its own, and the signature is base64-encoded.
+</Note>
+
+<Warning>
+The proxy also forwards requests that carry no proxy authentication, and those arrive without valid headers. Treat proxied traffic as untrusted until the signature verifies, and never trust a `user_id` from an unverified request.
+</Warning>
 
 <Accordion title="Validating Proxy Headers" description="Code example for validating proxy authentication headers" icon="code">
 Below are some code examples that show how to validate the headers sent in proxy-authenticated requests.
@@ -235,13 +277,19 @@ if payload_data['expires_at'] < int(time.time()):
     abort(401, 'expired proxy token')
 
 try:
-    verify_key.verify(payload_bytes, bytes.fromhex(signature))
+    verify_key.verify(payload_bytes, base64.b64decode(signature))
 except BadSignatureError:
     abort(401, 'invalid request signature')
 ```
 </Accordion>
 
-Proxy authentication is entirely optional and provided as an additional security layer for apps that choose to implement it.
+#### Refreshing Proxy Tokens
+
+The proxy stores the token in an HttpOnly cookie, so your client can't read `expires_at` itself. To refresh before your server starts rejecting requests:
+
+1. Have your server return `expires_at` from the verified payload to your client.
+2. Before that time, call [`requestProxyTicketRefresh`](/developers/developer-tools/embedded-app-sdk#requestproxyticketrefresh) to get a new ticket. This requires your app to have called [`authenticate`](/developers/developer-tools/embedded-app-sdk#authenticate).
+3. Send the ticket as the `discord_proxy_ticket` query parameter on a request through the proxy. The proxy exchanges it for a new token and removes the parameter before forwarding the request to your server.
 
 In the below flow diagram, we show how the server can deliver the activity website, only for valid users in a valid activity instance:
 

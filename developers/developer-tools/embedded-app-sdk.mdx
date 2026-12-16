@@ -161,7 +161,7 @@ Developers can use these commands to interact with the Discord client. The follo
 |-----------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [authenticate](/developers/developer-tools/embedded-app-sdk#authenticate)                                                         | Authenticate an existing client with your app                                                                                                                                                                                                                                                                                                                                                                              |
 | [authorize](/developers/developer-tools/embedded-app-sdk#authorize)                                                               | Authorize a new client with your app                                                                                                                                                                                                                                                                                                                                                                                       |
-| [captureLog](/developers/developer-tools/embedded-app-sdk#capturelog)                                                             | Forward logs to your own logger                                                                                                                                                                                                                                                                                                                                                                                            |
+| [captureLog](/developers/developer-tools/embedded-app-sdk#capturelog)                                                             | Sends a log message to the Discord client's logs. The SDK already forwards console calls this way unless `disableConsoleLogOverride` is set.                                                                                                                                                                                                                                                                               |
 | [encourageHardwareAcceleration](/developers/developer-tools/embedded-app-sdk#encouragehardwareacceleration)                       | Presents a modal dialog to allow enabling of hardware acceleration                                                                                                                                                                                                                                                                                                                                                         |
 | [getActivityInstanceConnectedParticipants](/developers/developer-tools/embedded-app-sdk#getactivityinstanceconnectedparticipants) | Returns all participants connected to the instance                                                                                                                                                                                                                                                                                                                                                                         |
 | [getChannel](/developers/developer-tools/embedded-app-sdk#getchannel)                                                             | Returns information about the channel, per the channel_id                                                                                                                                                                                                                                                                                                                                                                  |
@@ -174,6 +174,7 @@ Developers can use these commands to interact with the Discord client. The follo
 | [openExternalLink](/developers/developer-tools/embedded-app-sdk#openexternallink)                                                 | Allows for opening an external link from within the Discord client                                                                                                                                                                                                                                                                                                                                                         |
 | [openInviteDialog](/developers/developer-tools/embedded-app-sdk#openinvitedialog)                                                 | Presents a modal dialog with Channel Invite UI without requiring additional OAuth scopes                                                                                                                                                                                                                                                                                                                                   |
 | [openShareMomentDialog](/developers/developer-tools/embedded-app-sdk#opensharemomentdialog)                                       | Presents a modal dialog to share media to a channel or DM                                                                                                                                                                                                                                                                                                                                                                  |
+| [requestProxyTicketRefresh](/developers/developer-tools/embedded-app-sdk#requestproxyticketrefresh)                               | Returns a new proxy ticket to refresh your app's proxy authentication token                                                                                                                                                                                                                                                                                                                                                |
 | [setActivity](/developers/developer-tools/embedded-app-sdk#setactivity)                                                           | Modifies how your activity's rich presence is displayed in the Discord client                                                                                                                                                                                                                                                                                                                                              |
 | [setConfig](/developers/developer-tools/embedded-app-sdk#setconfig)                                                               | Set whether or not the PIP (picture-in-picture) is interactive                                                                                                                                                                                                                                                                                                                                                             |
 | [setOrientationLockState](/developers/developer-tools/embedded-app-sdk#setorientationlockstate)                                   | Set options for orientation and picture-in-picture (PIP) modes                                                                                                                                                                                                                                                                                                                                                             |
@@ -265,7 +266,7 @@ await discordSdk.commands.authorize({
 
 ### captureLog()
 
-Forward logs to your own logger.
+Sends a log message to the Discord client's logs. The SDK already forwards console calls this way unless `disableConsoleLogOverride` is set.
 
 #### Supported Platforms
 | Web | iOS | Android |
@@ -625,6 +626,34 @@ openShareMomentDialog(args: [OpenShareMomentDialogRequest](/developers/developer
 await discordSdk.commands.openShareMomentDialog({
   mediaUrl: 'DISCORD_CDN_URL'
 });
+```
+
+---
+
+### requestProxyTicketRefresh()
+
+Returns a new proxy ticket. Send it as the `discord_proxy_ticket` query parameter on a request through Discord's proxy to get a new proxy authentication token. See [Refreshing Proxy Tokens](/developers/activities/development-guides/multiplayer-experience#refreshing-proxy-tokens).
+
+#### Supported Platforms
+| Web | iOS | Android |
+|-----|-----|---------|
+| ✅  | ✅  | ✅      |
+
+#### Required Scopes
+
+No scopes required
+
+#### Signature
+
+<Monospace>
+requestProxyTicketRefresh(): Promise\<[RequestProxyTicketRefreshResponse](/developers/developer-tools/embedded-app-sdk#requestproxyticketrefreshresponse)\>
+</Monospace>
+
+#### Usage
+
+```js
+const {ticket} = await discordSdk.commands.requestProxyTicketRefresh();
+await fetch(`/api/session?discord_proxy_ticket=${encodeURIComponent(ticket)}`);
 ```
 
 ---
@@ -1503,6 +1532,12 @@ Coming soon! Not available during Developer Preview
 | Property | Type   |
 |----------|--------|
 | mediaUrl | string |
+
+#### RequestProxyTicketRefreshResponse
+
+| Property | Type   |
+|----------|--------|
+| ticket   | string |
 
 #### Party
 
