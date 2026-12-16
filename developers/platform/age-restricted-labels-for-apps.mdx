@@ -1,0 +1,95 @@
+---
+title: Age-Restricted Labels for Apps
+description: Learn when to label your app or game as age-restricted, how to set labels in the Developer Portal, and what happens when your app is age-restricted.
+---
+
+The [Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy) requires you to label your app as age-restricted if it shares adult content or is otherwise not appropriate for users under 18. This applies to every kind of app, including bots, Activities, game integrations, and claimed games.
+
+<Info>
+If your app is appropriate for users under 18, you don't need to do anything.
+</Info>
+
+---
+
+## Labeling Your App as Age-Restricted
+
+### Step 1: Open General Information
+
+In the [Developer Portal](https://discord.com/developers/applications), select your app and open its **General Information** page.
+
+### Step 2: Select Age-Restricted Labels
+
+Under **Age-Restricted Labels**, select every label that applies to your app:
+
+- **Sexually Explicit Content**
+- **Gambling**
+- **Gore**
+- **Dangerous or Regulated Goods**
+- **Other Adult Content**
+
+Selecting any label marks your app as age-restricted.
+
+### Step 3: Save Your Changes
+
+Click **Save Changes**. Your app's age-restricted status updates right away.
+
+<Warning>
+You are responsible for keeping your labels accurate as your app changes, even if Discord has already age-restricted your app. Discord can also age-restrict an app that hasn't labeled itself.
+</Warning>
+
+---
+
+## Checking Your Age-Restricted Status
+
+The **Age-Restricted Status** field on the **General Information** page shows whether your app is age-restricted, and whether that restriction was set by you or by Discord.
+
+### Appealing a Restriction Set by Discord
+
+If Discord has age-restricted your app and you believe it's a mistake, use the appeal link in the **Age-Restricted Status** field to submit an appeal.
+
+While Discord's restriction is in place, you can still add or edit your own labels, but changing them won't remove Discord's restriction.
+
+---
+
+## What Happens When Your App Is Age-Restricted
+
+Age-restricted apps and games:
+
+- Don't appear in discovery surfaces such as the [App Directory and App Launcher](/developers/platform/discovery)
+- Are only available to users in the adult (18+) age group, including commands, Activities, game invites, and account linking
+- Can only run commands in [age-restricted channels](https://support.discord.com/hc/en-us/articles/115000084051-Age-Restricted-Channels-and-Content)
+
+If your app is listed in the App Directory, labeling it as age-restricted removes it from the directory. If your app's age-restricted status is later removed and you want it back in the App Directory, you need to [re-enable discovery](/developers/discovery/enabling-discovery), subject to the [eligibility requirements](https://support-dev.discord.com/hc/en-us/articles/9489299950487-App-Discovery-Content-Requirements-Policy).
+
+---
+
+## Notes for Games and Activities
+
+### Claimed Games
+
+After you [claim your game](/developers/platform/claim-your-game), review its labels on the **General Information** page and select any that apply. Age-restricted games follow the same rules as other apps, so features like game invites and account linking are only available to adult users.
+
+### Activities
+
+Age-restricted labels apply to your whole app, including its Activity. The separate age-gate toggle that used to be in Activity settings has been retired. Apps that had the toggle turned on were given the **Other Adult Content** label automatically. If that's you, review your labels and choose the ones that fit your app best.
+
+---
+
+## FAQs
+
+**If I have an [age-restricted command](/developers/interactions/application-commands#age-restricted-commands) in my app, is my app and all of my other commands now considered age-restricted?**
+
+No, it does not automatically label your entire app as age-restricted, but developers should review their app against the Developer Policy and label it accordingly if applicable.
+
+---
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Developer Policy" href="https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy">
+    Read the full requirements for apps on Discord, including content rules.
+  </Card>
+  <Card title="Claim Your Game" href="/developers/platform/claim-your-game">
+    Take ownership of your game's profile on Discord.
+  </Card>
+</CardGroup>
