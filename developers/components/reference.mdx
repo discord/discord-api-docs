@@ -6,9 +6,9 @@ import {ManualAnchor} from '/snippets/manualanchor.jsx'
 
 This document serves as a comprehensive reference for all available components. It covers three main categories:
 
-- **Layout Components** - For organizing and structuring content (Action Rows, Sections, Containers, Collapsibles)
+- **Layout Components** - For organizing and structuring content (Action Rows, Sections, Containers, Overflow Menus, Collapsibles)
 - **Content Components** - For displaying static text, images, and files (Text Display, Media Gallery, Thumbnails)
-- **Interactive Components** - For user interactions (Buttons, Select Menus, Overflow Menus, Text Input)
+- **Interactive Components** - For user interactions (Buttons, Select Menus, Menu Action Item, Text Input)
 
 To use these components, you need to send the [message flag](/developers/resources/message#message-object-message-flags) `1 << 15` (IS_COMPONENTS_V2) which can be sent on a per-message basis. Once a message has been sent with this flag, it can't be removed from that message. This enables the new components system with the following changes:
 
@@ -2075,33 +2075,42 @@ The `label` and `description` are displayed as plain text and don't support mark
 ###### Examples
 
 <Accordion title="Message Example" description="Message create payload with a Collapsible" icon="code">
-  {/* TODO(screenshot) */}
+  <img src="/images/components/collapsible.webp" alt="Example of a collapsible component with a changelog from a fake game" style={{width: "auto", height: "250px"}} />
 
   ```jsonc
   {
     "flags": 32768, // MessageFlags.IS_COMPONENTS_V2
     "components": [
       {
+        "type": 10, // ComponentType.TEXT_DISPLAY
+        "content": "# Version 3.5 Released!"
+      },
+      {
+        "type": 10, // ComponentType.TEXT_DISPLAY
+        "content": "This version brings stability along with two new heros and one new stage."
+      },
+      {
+        "type": 10, // ComponentType.TEXT_DISPLAY
+        "content": "Details:"
+      },
+      {
         "type": 24, // ComponentType.COLLAPSIBLE
         "items": [
           {
-            "label": "What's new",
-            "description": "Highlights from this release",
-            "expanded": true,
+            "label": "New Content",
             "components": [
               {
                 "type": 10, // ComponentType.TEXT_DISPLAY
-                "content": "- Search now includes archived threads.\n- You can pin up to three saved searches."
+                "content": "**Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo\n**Morg:** a shoveler type hero - digs for loot\n\n**Scar:** a wasteland map - pay attention to the sun, flares will burn everything out of cover regularly"
               }
             ]
           },
           {
-            "label": "Known issues",
-            "description": "Things we're still working on",
+            "label": "Fixes",
             "components": [
               {
                 "type": 10, // ComponentType.TEXT_DISPLAY
-                "content": "Saved searches may take a moment to appear on another device."
+                "content": "- Cows can't stack anymore\n- Imbibed pop cans count as trash\n- Fixed archer's speed bug\n- Bugs can interrupt attacks"
               }
             ]
           }
@@ -2641,31 +2650,47 @@ To use this component in messages you must send the [message flag](/developers/r
 ###### Examples
 
 <Accordion title="Message Example" description="Message create payload with an Overflow Menu" icon="code">
-  {/* TODO(screenshot) */}
+  <img src="/images/components/overflow-menu.webp" alt="Example of an overflow menu next to buttons in an action row" style={{width: "auto", height: "250px"}} />
 
   ```jsonc
   {
     "flags": 32768, // MessageFlags.IS_COMPONENTS_V2
     "components": [
       {
+        "type": 10, // ComponentType.TEXT_DISPLAY
+        "content": "User Anthony has violated the law of the server. Choose an action."
+      },
+      {
         "type": 1, // ComponentType.ACTION_ROW
         "components": [
+          {
+            "type": 2, // ComponentType.BUTTON
+            "custom_id": "mute",
+            "label": "Mute",
+            "style": 1 // ButtonStyle.PRIMARY
+          },
+          {
+            "type": 2, // ComponentType.BUTTON
+            "custom_id": "warn",
+            "label": "Warn",
+            "style": 2 // ButtonStyle.SECONDARY
+          },
           {
             "type": 25, // ComponentType.OVERFLOW_MENU
             "groups": [
               {
-                "label": "Manage",
+                "label": "Additional Actions",
                 "components": [
                   {
                     "type": 26, // ComponentType.MENU_ACTION_ITEM
-                    "custom_id": "edit",
-                    "label": "Edit",
+                    "custom_id": "kick",
+                    "label": "Kick",
                     "style": 1 // MenuActionItemStyle.DEFAULT
                   },
                   {
                     "type": 26, // ComponentType.MENU_ACTION_ITEM
-                    "custom_id": "delete",
-                    "label": "Delete",
+                    "custom_id": "ban",
+                    "label": "Ban",
                     "style": 2 // MenuActionItemStyle.DANGER
                   }
                 ]
@@ -2674,7 +2699,7 @@ To use this component in messages you must send the [message flag](/developers/r
                 "components": [
                   {
                     "type": 26, // ComponentType.MENU_ACTION_ITEM
-                    "label": "Learn more",
+                    "label": "View History",
                     "style": 3, // MenuActionItemStyle.LINK
                     "url": "https://discord.com/developers/docs"
                   }
@@ -2777,7 +2802,7 @@ Colors are represented as an RGB integer from `0x000000` (`0`) to `0xFFFFFF` (`1
 
 <AccordionGroup>
   <Accordion title="Modal Example" description="Modal create payload with two Color Picker components" icon="code">
-    {/* TODO(screenshot) */}
+  <img src="/images/components/modal-color-picker.webp" alt="Example of two color pickers in a modal" style={{width: "auto", height: "250px"}} />
 
     ```jsonc
     {
