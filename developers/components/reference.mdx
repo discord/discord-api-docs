@@ -2748,16 +2748,6 @@ Menu Action Item styles define what fields are valid for an item. Non-link items
 | Danger  | 2     | An action with irreversible consequences | `custom_id`    |
 | Link    | 3     | Navigates to a URL                       | `url`          |
 
-<ManualAnchor id="menu-action-item-menu-action-item-interaction-response-structure" />
-###### Menu Action Item Interaction Response Structure
-
-| Field     | Type    | Description                                                  |
-|-----------|---------|--------------------------------------------------------------|
-| type      | integer | `26` for menu action item component                          |
-| id        | integer | Unique identifier for the component                          |
-| custom_id | string  | Developer-defined identifier for the input; 1-100 characters |
-
-
 <ManualAnchor id="menu-action-item-examples" />
 ###### Examples
 
@@ -2813,7 +2803,7 @@ Colors are represented as an RGB integer from `0x000000` (`0`) to `0xFFFFFF` (`1
 
 <AccordionGroup>
   <Accordion title="Modal Example" description="Modal create payload with two Color Picker components" icon="code">
-  <img src="/images/components/modal-color-picker.webp" alt="Example of two color pickers in a modal" style={{width: "auto", height: "250px"}} />
+  <img src="/images/components/modal-color-picker.webp" alt="Example of two color pickers in a modal" style={{width: "auto", height: "450px"}} />
 
     ```jsonc
     {
