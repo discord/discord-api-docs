@@ -2090,18 +2090,15 @@ The `label` and `description` are displayed as plain text and don't support mark
         "content": "This version brings stability along with two new heros and one new stage."
       },
       {
-        "type": 10, // ComponentType.TEXT_DISPLAY
-        "content": "Details:"
-      },
-      {
         "type": 24, // ComponentType.COLLAPSIBLE
         "items": [
           {
             "label": "New Content",
+            "expanded": true,
             "components": [
               {
                 "type": 10, // ComponentType.TEXT_DISPLAY
-                "content": "**Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo\n**Morg:** a shoveler type hero - digs for loot\n\n**Scar:** a wasteland map - pay attention to the sun, flares will burn everything out of cover regularly"
+                "content": "**👤 Bort:** a hoarder type hero - collects trash from the battlefield turning it into ammo\n**👤 Morg:** a shoveler type hero - digs for loot\n\n**🗺️ Scar:** a wasteland map - pay attention to the sun, flares will burn everything out of cover regularly"
               }
             ]
           },
@@ -2779,12 +2776,12 @@ Colors are represented as an RGB integer from `0x000000` (`0`) to `0xFFFFFF` (`1
 <ManualAnchor id="color-picker-color-picker-structure" />
 ###### Color Picker Structure
 
-| Field     | Type     | Description                                                                                       |
-|-----------|----------|---------------------------------------------------------------------------------------------------|
-| type      | integer  | `28` for a Color Picker                                                                           |
-| id?       | integer  | Optional identifier for component                                                                 |
-| custom_id | string   | Developer-defined identifier for the input; 1-100 characters                                      |
-| required? | boolean  | Whether a color is required to submit the modal (defaults to `true`)                              |
+| Field     | Type    | Description                                                                                       |
+|-----------|---------|---------------------------------------------------------------------------------------------------|
+| type      | integer | `28` for a Color Picker                                                                           |
+| id?       | integer | Optional identifier for component                                                                 |
+| custom_id | string  | Developer-defined identifier for the input; 1-100 characters                                      |
+| required? | boolean | Whether a color is required to submit the modal (defaults to `true`)                              |
 | default?  | integer | Color that is pre-selected when the modal opens, from `0x000000` (`0`) to `0xFFFFFF` (`16777215`) |
 
 <ManualAnchor id="color-picker-color-picker-interaction-response-structure" />
