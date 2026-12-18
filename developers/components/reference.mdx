@@ -1668,10 +1668,10 @@ To use this component in messages you must send the [message flag](/developers/r
 
 ------------
 ## Thumbnail
-A Thumbnail is a content component that displays visual media in a small form-factor.  It is intended as an accessory for
-to other content, and is primarily usable with [sections](/developers/components/reference#section). The media displayed is
+A Thumbnail is a content component that displays visual media in a small form-factor. It is intended as an accessory
+to other content, and is only usable with [sections](/developers/components/reference#section). The media displayed is
 defined by the [unfurled media item](/developers/components/reference#unfurled-media-item) structure, which supports
-both uploaded media and externally hosted media.
+both uploaded and externally hosted media.
 
 Thumbnails are currently only available in messages as an accessory in a [section](/developers/components/reference#section).
 
@@ -2620,7 +2620,7 @@ While you can't set a checkbox as required, you can use a [Checkbox Group](/deve
 --------------
 ## Overflow Menu
 
-An Overflow Menu is an interactive component that displays as a button and, when clicked, opens a menu of [Menu Action Items](/developers/components/reference#menu-action-item). Menu Action Items can be organized into groups, each with an optional label. Clicking a Menu Action Item sends an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app, unless it's a link item.
+An Overflow Menu is a layout component that displays as a button and, when clicked, opens a menu of [Menu Action Items](/developers/components/reference#menu-action-item). Menu Action Items can be organized into groups, each with an optional label. Clicking a Menu Action Item sends an [interaction](/developers/interactions/receiving-and-responding#interaction-object) to your app, unless it's a link item.
 
 Overflow Menus are available in messages. They must be placed inside an [Action Row](/developers/components/reference#action-row) or a [Section](/developers/components/reference#section)'s `accessory` field. In an Action Row they can be combined with other Buttons and Overflow Menus, but not with select menus.
 
