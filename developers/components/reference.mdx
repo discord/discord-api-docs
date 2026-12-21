@@ -239,7 +239,7 @@ Buttons come in various styles to convey different types of actions. These style
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 2, // ComponentType.BUTTON
@@ -393,7 +393,7 @@ String Selects are available in messages and modals. They must be placed inside 
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 3, // ComponentType.STRING_SELECT
@@ -461,7 +461,7 @@ String Selects are available in messages and modals. They must be placed inside 
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "bug_modal",
@@ -575,7 +575,7 @@ The `label` field on a Text Input is deprecated in favor of `label` and `descrip
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "game_feedback_modal",
@@ -687,7 +687,7 @@ User Selects are available in messages and modals. They must be placed inside an
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 5, // ComponentType.USER_SELECT
@@ -773,7 +773,7 @@ User Selects are available in messages and modals. They must be placed inside an
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "user_modal",
@@ -926,7 +926,7 @@ Role Selects are available in messages and modals. They must be placed inside an
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 6, // ComponentType.ROLE_SELECT
@@ -999,7 +999,7 @@ Role Selects are available in messages and modals. They must be placed inside an
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "role_modal",
@@ -1148,7 +1148,7 @@ Mentionable Selects are available in messages and modals. They must be placed in
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 7, // ComponentType.MENTIONABLE_SELECT
@@ -1255,7 +1255,7 @@ Mentionable Selects are available in messages and modals. They must be placed in
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "mentionable_modal",
@@ -1382,7 +1382,7 @@ Channel Selects are available in messages and modals. They must be placed inside
     ```jsonc
     {
       "type": 3, // InteractionType.MESSAGE_COMPONENT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "component_type": 8, // ComponentType.CHANNEL_SELECT
@@ -1449,7 +1449,7 @@ Channel Selects are available in messages and modals. They must be placed inside
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "channel_modal",
@@ -2296,7 +2296,7 @@ Uploaded files don't include the [content scanning attachment flags](/developers
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "components": [
@@ -2410,7 +2410,7 @@ A Radio Group is an interactive component for selecting exactly one option from 
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "class_selection_modal",
@@ -2509,7 +2509,7 @@ A Checkbox Group is an interactive component for selecting one or many options v
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "day_selection_modal",
@@ -2595,7 +2595,7 @@ While you can't set a checkbox as required, you can use a [Checkbox Group](/deve
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
 
       "data": {
         "custom_id": "secret_note_modal",
@@ -2759,7 +2759,7 @@ Menu Action Item styles define what fields are valid for an item. Non-link items
   ```jsonc
   {
     "type": 3, // InteractionType.MESSAGE_COMPONENT
-    ...additionalInteractionFields, // See the Interaction documentation for all fields
+    // ...additionalInteractionFields: see the Interaction documentation for all fields
 
     "data": {
       "component_type": 26, // ComponentType.MENU_ACTION_ITEM
@@ -2850,7 +2850,7 @@ Colors are represented as an RGB integer from `0x000000` (`0`) to `0xFFFFFF` (`1
     ```jsonc
     {
       "type": 5, // InteractionType.MODAL_SUBMIT
-      ...additionalInteractionFields, // See the Interaction documentation for all fields
+      // ...additionalInteractionFields: see the Interaction documentation for all fields
       "data": {
         "custom_id": "team_setup",
         "components": [

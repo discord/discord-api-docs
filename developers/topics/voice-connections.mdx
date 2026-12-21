@@ -195,11 +195,11 @@ Once we receive the properties of a UDP voice server from our [Opcode 2 Ready](/
 <ManualAnchor id="establishing-a-voice-udp-connection-example-ready-payload" />
 ###### Example Ready Payload
 
-```json
+```jsonc
 {
   "op": 2,
   "d": {
-    ...,
+    // ...
     "modes": ["aead_aes256_gcm_rtpsize", "aead_xchacha20_poly1305_rtpsize"]
   }
 }
@@ -446,12 +446,12 @@ Finally, the voice server will respond with a [Opcode 4 Session Description](/de
 <ManualAnchor id="transport-encryption-modes-example-session-description-payload" />
 ###### Example Session Description Payload
 
-```json
+```jsonc
 {
   "op": 4,
   "d": {
       "mode": "aead_aes256_gcm_rtpsize",
-      "secret_key": [ ...251, 100, 11...],
+      "secret_key": [251, 100, 11], // truncated for brevity; the real key is 32 bytes
       "dave_protocol_version": 1
   }
 }

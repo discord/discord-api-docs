@@ -25,6 +25,7 @@
 		"lint": "eslint",
 		"lint:fix": "eslint --fix",
 		"test:build": "tsx checkBuild.ts",
+		"test:json": "tsx checkJson.ts",
 		"test:tables": "git ls-files .. | grep -E '.mdx?$' | xargs markdown-table-formatter --check",
 		"fix:tables": "git ls-files .. | grep -E '.mdx?$' | xargs markdown-table-formatter",
 		"decorate:docs": "node ./doxygen/generate-social-sdk-mapping.js && node ./doxygen/decorate-social-sdk-references.js"

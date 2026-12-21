@@ -1150,7 +1150,7 @@ When using `SET_ACTIVITY`, the `activity` object is limited to a `type` of Playi
 <ManualAnchor id="setactivity-example-set-activity-payload" />
 ###### Example Set Activity Payload
 
-```json
+```jsonc
 {
   "cmd": "SET_ACTIVITY",
   "args": {
@@ -1161,8 +1161,8 @@ When using `SET_ACTIVITY`, the `activity` object is limited to a `type` of Playi
       "details": "Competitive | In a Match",
       "details_url": "https://example.com/matches/42340203-2f25-4534-8ff6-2a6509e81207",
       "timestamps": {
-        "start": time(nullptr),
-        "end": time(nullptr) + (60 * 5 + 23)
+        "start": 1507665886, // time(nullptr)
+        "end": 1507666209 // time(nullptr) + (60 * 5 + 23)
       },
       "assets": {
         "large_image": "numbani_map",
@@ -1173,7 +1173,7 @@ When using `SET_ACTIVITY`, the `activity` object is limited to a `type` of Playi
         "small_url": "https://example.wiki/characters/Pharah"
       },
       "party": {
-        "id": GameEngine.GetPartyId(),
+        "id": "ae488379-351d-4a4f-ad32-2b9b01c91657", // GameEngine.GetPartyId()
         "size": [3, 6]
       },
       "secrets": {
