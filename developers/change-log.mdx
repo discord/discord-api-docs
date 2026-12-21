@@ -3152,24 +3152,24 @@ A new release of the Discord Social SDK is now available, with the following upd
 
   The resulting message will look something like:
 
-  ```json
+  ```jsonc
   {
     "id": "1255957733279273083",
     "message_reference": {
       "type": 1, // Forward
-      ...
-    }
+      // ...
+    },
     "message_snapshots": [
       {
         "message": {
           "content": "original message",
-          "embeds": [...],
-          "attachments": [...],
-          ...
+          "embeds": [/* ... */],
+          "attachments": [/* ... */],
+          // ...
         }
       }
     ],
-    ...
+    // ...
   }
   ```
 

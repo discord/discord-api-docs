@@ -11,7 +11,7 @@
 	],
 	"scripts": {
 		"prepare": "husky",
-		"lint": "npm run -w tools test:tables && npm run -w tools lint",
+		"lint": "npm run -w tools test:tables && npm run -w tools test:json && npm run -w tools lint",
 		"lint:fix": "npm run -w tools fix:tables && npm run -w tools lint:fix",
 		"build": "npm run -w tools build"
 	},
