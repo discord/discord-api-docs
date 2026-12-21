@@ -6,6 +6,21 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="December 17, 2026" tags={["Discord Social SDK"]} rss={{
+    title: "Discord Social SDK Hotfixes 1.11.25943, 1.10.25942 & 1.9.25944",
+    description: "Hotfix releases across the 1.9, 1.10, and 1.11 branches fixing a Windows startup crash and a possible crash when destroying an SDK client."
+}}>
+  ## Discord Social SDK hotfixes: 1.11.25943, 1.10.25942, 1.9.25944
+
+  New hotfix builds are out for the three latest minor versions. Download them from the Social SDK page in the Developer Portal. Supported console platform SDK versions (GDK, PS4, PS5) are the same as each version's previous release.
+
+  ### 1.11.25943, 1.10.25942, 1.9.25944
+  - **Windows:** fixed a startup crash caused by libuv calling `RtlGetVersion` without initializing the structure size
+  - **Stability:** fixed a possible crash when destroying an SDK client; its event loop now shuts down cleanly on every platform
+
+  [Full details are available in the release notes.](https://discord.com/developers/docs/social-sdk/release_notes.html)
+</Update>
+
 <Update label="December 17, 2026" tags={["Interactions", "Components"]} rss={{
     title: "Overflow Menus, Collapsibles, Color Pickers, and Thumbnail Sizes",
     description: "New message components for menus of actions and expandable content, a Color Picker for modals, and a size field for Thumbnails."
