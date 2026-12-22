@@ -6,6 +6,20 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="December 22, 2026" tags={["HTTP API", "Docs"]} rss={{
+    title: "Documenting PKCE for the OAuth2 Authorization Code Grant",
+    description: "The Discord OAuth2 authorization code grant supports PKCE and it is now documented as part of our work to improve the OAuth2 docs."
+}}>
+    The Discord OAuth2 authorization code grant supports Proof Key for Code Exchange (PKCE), following [RFC 7636](https://www.rfc-editor.org/info/rfc7636). We've now documented it as part of our work to improve the OAuth2 docs.
+
+    To use PKCE, add `code_challenge` and `code_challenge_method` to your authorization URL, then send the matching `code_verifier` when you exchange the code. Only the `S256` method is supported.
+
+    With PKCE, any app can exchange an authorization code without a client secret. To refresh tokens without a client secret, enable **Public Client** on your app's **OAuth2** page in the Developer Portal.
+
+    #### Developer Resources
+    - Read the [PKCE](/developers/topics/oauth2#authorization-code-grant-pkce) docs
+</Update>
+
 <Update label="December 17, 2026" tags={["Discord Social SDK"]} rss={{
     title: "Discord Social SDK Hotfixes 1.11.25943, 1.10.25942 & 1.9.25944",
     description: "Hotfix releases across the 1.9, 1.10, and 1.11 branches fixing a Windows startup crash and a possible crash when destroying an SDK client."
