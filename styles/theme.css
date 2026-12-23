@@ -2,3 +2,10 @@
 .prose hr:is(.dark *), .prose tr:is(.dark *) {
     border-color: #36373e;
 }
+
+[data-component-part="update-tag-list"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.125rem;
+}
