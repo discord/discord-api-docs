@@ -26,7 +26,7 @@ Discord's [OpenID Connect discovery document](https://discord.com/.well-known/op
 
 - `client_secret_basic`: send the client ID and client secret using HTTP Basic authentication.
 - `client_secret_post`: send `client_id` and `client_secret` in the form-encoded request body.
-- `none`: send `client_id` in the request body. Any application can use `none` for an authorization code exchange, as long as the request includes an S256 PKCE `code_verifier`. Refresh token requests using `none` are only accepted for applications configured as public clients.
+- `none`: send `client_id` in the request body. Any application can use `none` for an authorization code exchange, as long as the request includes an S256 [PKCE](/developers/topics/oauth2#authorization-code-grant-pkce) `code_verifier`. Refresh token requests using `none` are only accepted for applications configured as public clients.
 
 The advertised methods do not mean that every method is accepted for every grant. The client credentials grant requires client authentication.
 
@@ -98,7 +98,7 @@ If your app supports more than one OAuth2 provider, check that `iss` matches the
 
 The authorization code grant is what most developers will recognize as "standard OAuth2" and involves retrieving an access code and exchanging it for a user's access token. It allows the authorization server to act as an intermediary between the client and the resource owner, so the resource owner's credentials are never shared directly with the client.
 
-All calls to the OAuth2 endpoints require either HTTP Basic authentication or `client_id` and `client_secret` supplied in the form data body.
+For token requests that use a client secret, send the client ID and secret using HTTP Basic authentication or supply `client_id` and `client_secret` in the form data body. [PKCE](/developers/topics/oauth2#authorization-code-grant-pkce) allows authorization code exchanges without a client secret.
 
 <ManualAnchor id="authorization-code-grant-authorization-url-example" />
 ###### Authorization URL Example
@@ -108,6 +108,13 @@ https://discord.com/oauth2/authorize?response_type=code&client_id=15773059049219
 ```
 
 `client_id` is your application's `client_id`. `scope` is a list of [OAuth2 scopes](/developers/topics/oauth2#shared-resources-oauth2-scopes) separated by url encoded spaces (`%20`). `redirect_uri` is whatever URL you registered when creating your application, url-encoded. `state` is the unique string mentioned in [State and Security](/developers/topics/oauth2#state-and-security).
+
+For [PKCE](/developers/topics/oauth2#authorization-code-grant-pkce), add the following optional querystring parameters:
+
+| Parameter              | Type   | Description                                                                                                    |
+|------------------------|--------|----------------------------------------------------------------------------------------------------------------|
+| code_challenge?        | string | The code challenge derived from your code verifier                                                             |
+| code_challenge_method? | string | Only `S256` is supported, and `plain` is rejected. Defaults to `S256` when omitted. Requires `code_challenge`. |
 
 When someone navigates to this URL, they will be prompted to authorize your application for the requested scopes. On acceptance, they will be redirected to your `redirect_uri`, which will contain an additional querystring parameter, `code`. `state` will also be returned if previously sent, and should be validated at this point. The redirect also includes [`iss`](/developers/topics/oauth2#issuer-identification), which identifies Discord as the authorization server.
 
@@ -127,6 +134,9 @@ https://nicememe.website/?code=NhhvTDYsFcdgNLnnLijcl7Ku7bEEeee&state=15773059ghq
 - `grant_type` - must be set to `authorization_code`
 - `code` - the code from the querystring
 - `redirect_uri` - the `redirect_uri` associated with this authorization, usually from your authorization URL
+- `code_verifier` - the original PKCE code verifier. Required if the authorization request included `code_challenge`. 
+
+When using the `none` authentication method, include `client_id` in the form data body and omit `client_secret`.
 
 <ManualAnchor id="authorization-code-grant-access-token-exchange-example" />
 ###### Access Token Exchange Example
@@ -172,6 +182,8 @@ Having the user's access token allows your application to make certain requests 
 
 - `grant_type` - must be set to `refresh_token`
 - `refresh_token` - the user's refresh token
+
+Refresh requests do not require `code_verifier`. To refresh without a client secret, enable **Public Client** on your application's **OAuth2** page in the [Developer Portal](https://discord.com/developers/applications) and send `client_id` in the form data body using the `none` authentication method. Confidential clients must authenticate with their client secret when refreshing, even if the initial PKCE code exchange omitted the secret.
 
 <ManualAnchor id="authorization-code-grant-refresh-token-exchange-example" />
 ###### Refresh Token Exchange Example
@@ -229,6 +241,30 @@ def revoke_access_token(access_token):
 ```
 
 Boom; the tokens are safely revoked.
+
+<ManualAnchor id="authorization-code-grant-pkce" />
+### PKCE
+
+Discord supports Proof Key for Code Exchange (PKCE) with the authorization code grant. Both public and confidential applications can use PKCE, and a client secret is optional for the code exchange.
+
+Generate a new cryptographically random `code_verifier` for each authorization request and retain it for the token exchange. It must be 43-128 characters long and contain only ASCII letters, digits, and `-`, `.`, `_`, or `~`. Derive the `code_challenge` by hashing the ASCII verifier with SHA-256 and encoding the result with base64url, without padding:
+
+```python
+import base64
+import hashlib
+import secrets
+
+verifier = secrets.token_urlsafe(32)
+challenge = base64.urlsafe_b64encode(
+  hashlib.sha256(verifier.encode('ascii')).digest()
+).rstrip(b'=').decode('ascii')
+```
+
+Send `challenge` as `code_challenge` and `S256` as `code_challenge_method` on the authorization URL. When exchanging the returned authorization code, send the original `verifier` as `code_verifier` in the form data body. The verifier is required even if you also authenticate with a client secret.
+
+<Note>
+The `role_connections.write` scope cannot be requested with PKCE, even if you also use a client secret.
+</Note>
 
 ## Implicit Grant
 
