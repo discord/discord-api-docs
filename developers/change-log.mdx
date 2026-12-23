@@ -10,6 +10,8 @@ import {Route} from '/snippets/route.jsx'
     title: "Documenting PKCE for the OAuth2 Authorization Code Grant",
     description: "The Discord OAuth2 authorization code grant supports PKCE and it is now documented as part of our work to improve the OAuth2 docs."
 }}>
+    ## Documenting PKCE for the OAuth2 Authorization Code Grant
+
     The Discord OAuth2 authorization code grant supports Proof Key for Code Exchange (PKCE), following [RFC 7636](https://www.rfc-editor.org/info/rfc7636). We've now documented it as part of our work to improve the OAuth2 docs.
 
     To use PKCE, add `code_challenge` and `code_challenge_method` to your authorization URL, then send the matching `code_verifier` when you exchange the code. Only the `S256` method is supported.
