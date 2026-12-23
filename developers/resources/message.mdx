@@ -748,10 +748,11 @@ Attachments in an interaction's resolved data, such as uploads from a [File Uplo
 
 ### Allowed Mentions Object
 
-Setting the `allowed_mentions` field lets you determine whether users will receive notifications when you include mentions in the message content, or the content of components attached to that message. This field is always validated against your permissions and the presence of said mentions in the message, to avoid "phantom" pings where users receive a notification without a visible mention in the message. For example, if you want to ping everyone, including it in the `allowed_mentions` field is not enough, the mention format (`@everyone`) must also be present in the content of the message or its components. It is important to note that setting this field **does not** guarantee a push notification will be sent, as additional factors can influence this:
+Setting the `allowed_mentions` field lets you determine whether users will receive notifications when you include mentions in the message content, or the content of components attached to that message. This field is validated against the presence of those mentions in the message, to avoid "phantom" pings where users receive a notification without a visible mention in the message. For example, if you want to ping everyone, including it in the `allowed_mentions` field is not enough, the mention format (`@everyone`) must also be present in the content of the message or its components. It is important to note that setting this field **does not** guarantee a push notification will be sent, as additional factors can influence this:
 
-- To mention roles and notify their members, the role's `mentionable` field must be set to `true`, or the bot must have the `MENTION_EVERYONE` permission
-- To mention `@everyone` and `@here`, the bot must have the `MENTION_EVERYONE` permission
+- When creating a regular bot message or a message through an incoming webhook created by a bot, role mentions require the role's `mentionable` field to be `true` or the bot to have the `MENTION_EVERYONE` permission
+- In those creation requests, `@everyone` and `@here` mentions require the bot to have the `MENTION_EVERYONE` permission
+- Incoming webhooks created by users are not subject to these permission checks: `@everyone`, `@here`, and any role mention can be parsed
 - Setting the `SUPPRESS_NOTIFICATIONS` flag when sending a message will disable push notifications and only cause a notification badge
 - Users can customize their notification settings through the Discord app, which might cause them to only receive a notification badge and no push notification
 
@@ -770,7 +771,7 @@ Setting the `allowed_mentions` field lets you determine whether users will recei
 
 The default value for the `allowed_mentions` field, used when it is not passed in the body, varies depending on the context:
 
-In **regular messages**, all mention types are parsed, which is equivalent to sending the following data:
+In **regular messages** and messages sent by **incoming webhooks** (type `1`, including those owned by applications), all mention types are parsed, which is equivalent to sending the following data:
 
 ```json
 {
@@ -778,13 +779,15 @@ In **regular messages**, all mention types are parsed, which is equivalent to se
 }
 ```
 
-In **interactions** and **webhooks**, only user mentions are parsed, which corresponds to the following:
+In messages sent by **application webhooks** (type `3`), including interaction responses and followups, only user mentions are parsed, which corresponds to the following:
 
 ```json
 {
   "parse": ["users"]
 }
 ```
+
+When message content (or message component content) is edited, mentions are recomputed using the target message's default if `allowed_mentions` is omitted, regardless of the allowances used when it was created.
 
 | Field         | Type                           | Description                                                                                                                                |
 |---------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
