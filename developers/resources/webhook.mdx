@@ -206,7 +206,7 @@ Same as above, except this call does not require authentication.
 ## Execute Webhook
 <Route method="POST">/webhooks/[\{webhook.id\}](/developers/resources/webhook#webhook-object)/[\{webhook.token\}](/developers/resources/webhook#webhook-object)</Route>
 
-Refer to [Uploading Files](/developers/reference#uploading-files) for details on attachments and `multipart/form-data` requests. Returns a message or `204 No Content` depending on the `wait` query parameter.
+Refer to [Uploading Files](/developers/reference#uploading-files) for details on attachments and `multipart/form-data` requests. Returns `200 OK` with a [message](/developers/resources/message#message-object) object when `wait` is `true`, or `204 No Content` otherwise.
 
 <Info>
 Note that when sending a message, you must provide a value for at **least one of** `content`, `embeds`, `components`, `file`, or `poll`.
@@ -223,11 +223,11 @@ Discord may strip certain characters from message content, like invalid unicode 
 <ManualAnchor id="execute-webhook-query-string-params" />
 ###### Query String Params
 
-| Field           | Type                                                   | Description                                                                                                                                                                                                     | Required |
-|-----------------|--------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
-| wait            | [boolean](/developers/reference#boolean-query-strings) | waits for server confirmation of message send before response, and returns the created message body (defaults to `false`; when `false` a message that is not saved does not return an error)                    | false    |
-| thread_id       | snowflake                                              | Send a message to the specified thread within a webhook's channel. The thread will automatically be unarchived.                                                                                                 | false    |
-| with_components | [boolean](/developers/reference#boolean-query-strings) | whether to respect the `components` field of the request. When enabled, allows application-owned webhooks to use all components and non-owned webhooks to use non-interactive components. (defaults to `false`) | false    |
+| Field           | Type                                                   | Description                                                                                                                                                                                                                                                                              | Required |
+|-----------------|--------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| wait            | [boolean](/developers/reference#boolean-query-strings) | waits for server confirmation of message send before response, and returns the created message body (defaults to `false`; when `false` a message that is not saved does not return an error). Treated as `true` when the request includes file attachments or uses an interaction token. | false    |
+| thread_id       | snowflake                                              | Send a message to the specified thread within a webhook's channel. The thread will automatically be unarchived.                                                                                                                                                                          | false    |
+| with_components | [boolean](/developers/reference#boolean-query-strings) | whether to respect the `components` field of the request. When enabled, allows application-owned webhooks to use all components and non-owned webhooks to use non-interactive components. (defaults to `false`)                                                                          | false    |
 
 <ManualAnchor id="execute-webhook-json/form-params" />
 ###### JSON/Form Params
