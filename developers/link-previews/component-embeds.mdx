@@ -96,16 +96,19 @@ A component embed can contain up to 40 components, including the parent Containe
   Some component validation failures can result in no embed being shown. Use the [Embed Debugger](https://discord.com/developers/embeds) to diagnose issues with your embed.
 </Warning>
 
-| Type | Component                                                                                      |
-|------|------------------------------------------------------------------------------------------------|
-| 1    | [Action Row](/developers/components/reference#action-row-action-row-structure)                 |
-| 2    | [Button](/developers/components/reference#button-button-structure) \*                          |
-| 9    | [Section](/developers/components/reference#section-section-structure)                          |
-| 10   | [Text Display](/developers/components/reference#text-display-text-display-structure) \*\*      |
-| 11   | [Thumbnail](/developers/components/reference#thumbnail-thumbnail-structure)                    |
-| 12   | [Media Gallery](/developers/components/reference#media-gallery-media-gallery-structure) \*\*\* |
-| 14   | [Separator](/developers/components/reference#separator-separator-structure)                    |
-| 17   | [Container](/developers/components/reference#container-container-structure) \*\*\*\*           |
+| Type | Component                                                                                                   |
+|------|-------------------------------------------------------------------------------------------------------------|
+| 1    | [Action Row](/developers/components/reference#action-row-action-row-structure)                              |
+| 2    | [Button](/developers/components/reference#button-button-structure) \*                                       |
+| 9    | [Section](/developers/components/reference#section-section-structure)                                       |
+| 10   | [Text Display](/developers/components/reference#text-display-text-display-structure) \*\*                   |
+| 11   | [Thumbnail](/developers/components/reference#thumbnail-thumbnail-structure)                                 |
+| 12   | [Media Gallery](/developers/components/reference#media-gallery-media-gallery-structure) \*\*\*              |
+| 14   | [Separator](/developers/components/reference#separator-separator-structure)                                 |
+| 17   | [Container](/developers/components/reference#container-container-structure) \*\*\*\*                        |
+| 24   | [Collapsible](/developers/components/reference#collapsible-collapsible-structure)                           |
+| 25   | [Overflow Menu](/developers/components/reference#overflow-menu-overflow-menu-structure)                     |
+| 26   | [Menu Action Item](/developers/components/reference#menu-action-item-menu-action-item-structure) \*\*\*\*\* |
 
 \* A button must use the link style (`style` of `5`) and may contain `id`, `type`, `url`, `style`, `label`, `emoji`, and `disabled`, with a `label`, an `emoji`, or both. Any other key invalidates the entire payload.
 
@@ -114,6 +117,8 @@ A component embed can contain up to 40 components, including the parent Containe
 \*\*\* Media Gallery items are capped at 10 across the entire embed, not per component. Thumbnails don't count toward this limit.
 
 \*\*\*\* The Container component must be the only top-level component in a component embed. A Container cannot contain another Container component.
+
+\*\*\*\*\* A Menu Action Item must use the link style (`style` of `3`) and may contain `id`, `type`, `url`, `style`, `label`, `description`, `emoji`, and `disabled`. Any other key invalidates the entire payload.
 
 ---
 
