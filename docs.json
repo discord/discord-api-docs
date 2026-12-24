@@ -395,75 +395,88 @@
       {
         "tab": "Reference",
         "icon": "code",
-        "groups": [
+        "menu": [
           {
-            "group": "API Reference",
-            "pages": [
-              "developers/reference",
-              "developers/topics/oauth2",
-              "developers/topics/opcodes-and-status-codes",
-              "developers/topics/permissions",
-              "developers/topics/rate-limits",
-              "developers/topics/threads"
+            "item": "HTTP API",
+            "groups": [
+              {
+                "group": "API Reference",
+                "pages": [
+                  "developers/reference",
+                  "developers/topics/oauth2",
+                  "developers/topics/opcodes-and-status-codes",
+                  "developers/topics/permissions",
+                  "developers/topics/rate-limits",
+                  "developers/topics/threads"
+                ]
+              },
+              {
+                "group": "HTTP API Resources",
+                "pages": [
+                  "developers/resources/application-identity-profile",
+                  "developers/resources/application-role-connection-metadata",
+                  "developers/resources/application",
+                  "developers/resources/audit-log",
+                  "developers/resources/auto-moderation",
+                  "developers/resources/channel",
+                  "developers/resources/emoji",
+                  "developers/resources/entitlement",
+                  "developers/resources/guild",
+                  "developers/resources/guild-scheduled-event",
+                  "developers/resources/guild-template",
+                  "developers/resources/invite",
+                  "developers/resources/lobby",
+                  "developers/resources/message",
+                  "developers/resources/poll",
+                  "developers/resources/sku",
+                  "developers/resources/soundboard",
+                  "developers/resources/stage-instance",
+                  "developers/resources/sticker",
+                  "developers/resources/subscription",
+                  "developers/resources/user",
+                  "developers/resources/voice",
+                  "developers/resources/webhook"
+                ]
+              },
+              {
+                "group": "Events",
+                "pages": [
+                  "developers/events/overview",
+                  "developers/events/gateway",
+                  "developers/events/gateway-events",
+                  "developers/events/webhook-events"
+                ]
+              },
+              {
+                "group": "Link Previews",
+                "pages": [
+                  "developers/link-previews/overview",
+                  "developers/link-previews/component-embeds"
+                ]
+              },
+              {
+                "group": "Voice & RPC",
+                "pages": [
+                  "developers/topics/voice-connections",
+                  "developers/topics/rpc",
+                  "developers/topics/certified-devices"
+                ]
+              }
             ]
           },
           {
-            "group": "SDK Reference",
-            "pages": [
-              "developers/discord-social-sdk/social-sdk-reference",
-              "developers/developer-tools/embedded-app-sdk"
-            ]
+            "item": "Social SDK",
+            "href": "https://discord.com/developers/docs/social-sdk/index.html"
           },
           {
-            "group": "HTTP API Resources",
-            "pages": [
-              "developers/resources/application-identity-profile",
-              "developers/resources/application-role-connection-metadata",
-              "developers/resources/application",
-              "developers/resources/audit-log",
-              "developers/resources/auto-moderation",
-              "developers/resources/channel",
-              "developers/resources/emoji",
-              "developers/resources/entitlement",
-              "developers/resources/guild",
-              "developers/resources/guild-scheduled-event",
-              "developers/resources/guild-template",
-              "developers/resources/invite",
-              "developers/resources/lobby",
-              "developers/resources/message",
-              "developers/resources/poll",
-              "developers/resources/sku",
-              "developers/resources/soundboard",
-              "developers/resources/stage-instance",
-              "developers/resources/sticker",
-              "developers/resources/subscription",
-              "developers/resources/user",
-              "developers/resources/voice",
-              "developers/resources/webhook"
-            ]
-          },
-          {
-            "group": "Events",
-            "pages": [
-              "developers/events/overview",
-              "developers/events/gateway",
-              "developers/events/gateway-events",
-              "developers/events/webhook-events"
-            ]
-          },
-          {
-            "group": "Link Previews",
-            "pages": [
-              "developers/link-previews/overview",
-              "developers/link-previews/component-embeds"
-            ]
-          },
-          {
-            "group": "Voice & RPC",
-            "pages": [
-              "developers/topics/voice-connections",
-              "developers/topics/rpc",
-              "developers/topics/certified-devices"
+            "item": "Embedded App SDK",
+            "groups": [
+              {
+                "group": "Embedded App SDK Reference",
+                "pages": [
+                  "developers/developer-tools/embedded-app-sdk"
+                ]
+              }
             ]
           }
         ]
