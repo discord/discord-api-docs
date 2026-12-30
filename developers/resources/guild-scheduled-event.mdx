@@ -157,8 +157,8 @@ In the future, we would like to open the system up to have fewer / none of these
 
 <ManualAnchor id="guild-scheduled-event-recurrence-rule-object-`byweekday`" />
 ###### `by_weekday`
-  - Only valid for daily and weekly events (`frequency` of `DAILY` (`0`) or `WEEKLY` (`1`))
-  - when used in a daily event (`frequency` is `DAILY` (`0`))
+  - Only valid for daily and weekly events (`frequency` of `DAILY` (`3`) or `WEEKLY` (`2`))
+  - when used in a daily event (`frequency` is `DAILY` (`3`))
     - The values present in the `by_weekday` event must be a "known set" of weekdays.
     - The following are current allowed "sets"
       - Monday - Friday (`[0, 1, 2, 3, 4]`)
@@ -167,7 +167,7 @@ In the future, we would like to open the system up to have fewer / none of these
       - Friday & Saturday (`[4, 5]`)
       - Saturday & Sunday (`[5, 6]`)
       - Sunday & Monday (`[6, 0]`)
-  - when used in a weekly event (`frequency` is `WEEKLY` (`1`))
+  - when used in a weekly event (`frequency` is `WEEKLY` (`2`))
     - `by_weekday` array currently can only be a length of `1`
       - i.e: You can only select a single day within a week to have a recurring event on
       - If you wish to have multiple days within a week have a recurring event, please use a `frequency` of `DAILY`
@@ -187,7 +187,7 @@ In the future, we would like to open the system up to have fewer / none of these
     - (i.e: You can only set a single date for annual events)
 
 <ManualAnchor id="guild-scheduled-event-recurrence-rule-object-`interval`-can-only-be-set-to-a-value-other-than-`1`-when-`frequency`-is-set-to-`weekly`-`1`" />
-###### `interval` can only be set to a value other than `1` when `frequency` is set to `WEEKLY` (`1`)
+###### `interval` can only be set to a value other than `1` when `frequency` is set to `WEEKLY` (`2`)
   - In this situation, interval can be set to `2`
   - This allowance enables "every-other week" events
   - Due to the limitations placed on `by_weekday` this means that if you wish to use "every-other week" functionality
