@@ -558,6 +558,8 @@ When processing transport-compressed data, you should push received data to a bu
 ###### Transport Compression Example
 
 ```python
+import zlib
+
 # Z_SYNC_FLUSH suffix
 ZLIB_SUFFIX = b'\x00\x00\xff\xff'
 # initialize a buffer to store chunks
@@ -578,7 +580,7 @@ def on_websocket_message(msg):
   # get the full message by decompressing the buffers
   # NOTE: the message is utf-8 encoded.
   msg = inflator.decompress(buffer)
-  buffer = bytearray()
+  buffer.clear()
 
   # here you can treat `msg` as either JSON or ETF encoded,
   # depending on your `encoding` param
